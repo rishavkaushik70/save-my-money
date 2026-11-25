@@ -1,78 +1,168 @@
-# SaveMyMoney
+# SaveMyMoney — AI-Powered Personal Finance Platform
 
-An AI-powered personal finance SaaS built with **Next.js 16**, **TypeScript**, **Prisma**, **PostgreSQL**, **Better Auth**, **Google Gemini**, and **Razorpay**.
+An AI-powered personal finance SaaS built with **Next.js 16, React 19, TypeScript, PostgreSQL, Prisma, Better Auth, Google Gemini, and Razorpay**.
 
-SaveMyMoney helps individuals track income and expenses in INR (₹), log transactions using natural language or voice input (including English, Hindi, and Hinglish), manage savings goals, analyze cash flow trends, and control monthly spending from a responsive dashboard.
+SaveMyMoney helps individuals manage their finances by tracking income and expenses, recording transactions through natural-language or voice input, managing savings goals, and analyzing cash flow through an interactive dashboard.
 
-**Live Demo:** [https://savemymoneylive.vercel.app](https://savemymoneylive.vercel.app)
+It supports English, Hindi, and Hinglish transaction input, with an AI-assisted workflow that lets users review and confirm extracted transactions before saving them.
+
+**Live Demo:** https://savemymoneylive.vercel.app
+
+---
+
+## Table of Contents
+
+- [Key Features](#key-features)
+- [Tech Stack](#tech-stack)
+- [Subscription Plans](#subscription-plans)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Environment Variables](#environment-variables)
+- [Database Setup](#database-setup)
+- [Available Scripts](#available-scripts)
+- [Testing](#testing)
+- [API Endpoints](#api-endpoints)
+- [Security Considerations](#security-considerations)
+- [Known Limitations](#known-limitations)
 
 ---
 
 ## Key Features
 
-### 1. AI & Voice-Powered Quick Add
-- **Natural-Language Transaction Parsing:** Powered by the Google GenAI SDK (`@google/genai`), users can type plain sentences like `"Bought groceries 500, paid electricity 1200, and earned 3000 from client"` or Hinglish inputs like `"Aaj 200 kamaya aur 300 kharch ho gaye"` and extract multiple structured transactions at once.
-- **Voice Input (Web Speech API):** Built-in microphone support (`SpeechRecognition` / `webkitSpeechRecognition`) with selectable languages: **English / Hinglish (India)** (`en-IN`), **Hindi (India)** (`hi-IN`), **English (US)** (`en-US`), and **English (UK)** (`en-GB`).
-- **Review-Before-Save Workflow:** AI-parsed drafts are presented in an interactive review card (`QuickAddReview`) and can be edited or confirmed in the transaction dialog before writing to the database.
-- **Deterministic Fallback Parser:** Includes a local rule-based fallback parser (`src/lib/quick-add-parser.ts`) when Gemini API access is unavailable or times out.
+### 1. AI-Powered Quick Add
+
+- **Natural-Language Parsing:** Uses the Google GenAI SDK to extract structured financial transactions from everyday sentences.
+- **Multilingual Input:** Supports English, Hindi, and Hinglish transaction descriptions.
+- **Multiple Transactions:** Extracts multiple income and expense entries from a single input.
+- **Voice Input:** Uses the browser Web Speech API with selectable language options:
+  - English (India) — `en-IN`
+  - Hindi (India) — `hi-IN`
+  - English (US) — `en-US`
+  - English (UK) — `en-GB`
+- **Review Before Saving:** Extracted transactions appear in an editable review interface. Users can correct details and explicitly confirm before saving.
+- **Fallback Parser:** Includes a deterministic, rule-based local parser when Gemini is unavailable or times out.
 
 ### 2. Personal Finance Dashboard
-- **Financial Overview KPIs:** Real-time summary cards for Total Income, Total Expenses, Net Balance, and Total Savings.
-- **Expenses by Category:** Visual breakdown of spending across categories.
-- **Recent Transactions & Setup Progress:** Quick view of latest activity alongside an onboarding checklist (first transaction & first goal).
-- **Monthly Spending Alerts:** Configurable in-app alert banner (`SpendingAlert`) that warns users when monthly expenses cross their chosen threshold.
-- **Contextual Financial Tips:** Dynamic tips tailored to transaction and savings activity.
+
+- Financial overview with Total Income, Total Expenses, Net Balance, and Total Savings.
+- Visual expense breakdown by category.
+- Recent transaction activity.
+- Onboarding checklist for initial transactions and savings goals.
+- Configurable monthly spending alerts.
+- Contextual financial tips based on transaction and savings activity.
 
 ### 3. Transaction Management
-- **Full CRUD Support:** Create, view, edit, and delete income and expense records using React Hook Form + Zod validation.
-- **Canonical Category Taxonomy:** Standardized **18 expense categories** (e.g., Food & Dining, Groceries, Transport, Housing & Rent, EMI & Loan Payments, Savings & Investments) and **8 income categories** (e.g., Salary, Freelance, Business Income, Investment Returns) with backward-compatible category normalization.
-- **Filtering, Search & Pagination:** Filter transactions by search query, type (`INCOME` / `EXPENSE`), category, and time period with paginated lists.
+
+- Create, view, edit, and delete income and expense transactions.
+- Form validation using React Hook Form and Zod.
+- Standardized transaction categories:
+  - 18 expense categories.
+  - 8 income categories.
+- Search and filter transactions by:
+  - Search query.
+  - Transaction type.
+  - Category.
+  - Time period.
+- Paginated transaction lists.
+- Backward-compatible category normalization.
 
 ### 4. Financial Goals
-- **Goal Tracking:** Create savings targets with category labels, target amounts, optional deadlines, and descriptions.
-- **Add Contributions:** Record deposits toward specific goals and track progress visually.
-- **Plan-Aware Limits:** Free users can create 1 active goal, while Pro and Premium subscribers unlock unlimited goals.
 
-### 5. Analytics & Reports
-- **Time-Range Filtering:** Analyze finances across *This month*, *Last 3 months*, *Last 6 months*, *This year*, and *All time*.
-- **Cash Flow & Category Insights:** Interactive **Recharts** bar charts comparing income vs. expenses, Net Savings and Savings Rate KPIs, category distribution, and savings goal progress.
-- **Data Export (Premium):** Server-side, entitlement-gated export of user transaction history in **CSV** and **JSON** formats.
+- Create savings goals with target amounts, categories, descriptions, and optional deadlines.
+- Add contributions to individual goals.
+- Track savings progress visually.
+- Subscription-based goal limits.
 
-### 6. Subscriptions & Billing (Razorpay)
-- **Three Subscription Tiers:**
-  - **Free (₹0/month):** Core income/expense tracking, basic KPI reports, and 1 financial goal.
-  - **Pro (₹499/month):** Unlimited goals, full cash-flow charts and analytics, AI advisor & alerts, and subscription tracking.
-  - **Premium (₹999/month):** Everything in Pro plus CSV/JSON report exports and priority features.
-- **Razorpay Integration:** Server-side subscription creation, payment signature verification, cancellation handling, and a signature-verified webhook endpoint (`/api/webhooks/razorpay`) with idempotent `WebhookEvent` deduplication in PostgreSQL.
-- **Server-Side Entitlements:** Feature limits (`getUserEntitlements` / `requireEntitlement`) are enforced strictly on the server based on verified database subscription state.
+### 5. Analytics and Reports
 
-### 7. Authentication, Settings & Workspace Customization
-- **Better Auth:** Secure email and password sign-up/sign-in, session management, and protected dashboard routes.
-- **Comprehensive Settings:**
-  - **Profile:** Manage account details.
-  - **Subscription & Billing:** View current plan status, upgrade, or manage cancellation.
-  - **Preferences:** INR (`₹`) tracking overview and customizable monthly spending alert limits (`₹5,000` to `₹10,00,00,000`).
-  - **Appearance:** Switch between **Light**, **Dark**, and **System** themes.
-  - **Security & Danger Zone:** Password/security management and full account deletion.
+- Analyze financial activity across:
+  - This Month
+  - Last 3 Months
+  - Last 6 Months
+  - This Year
+  - All Time
+- Interactive income-versus-expense charts.
+- Net Savings and Savings Rate indicators.
+- Expense category distribution.
+- Savings goal progress visualization.
+- CSV and JSON transaction exports for eligible Premium subscribers.
 
-### 8. Landing Page, Pricing & Responsive UX
-- **Public Marketing Pages:** Landing page (`/`) featuring Hero, AI Feature Highlight, Interactive Dashboard Preview, Features, Pricing, Testimonials, and FAQ, plus a dedicated `/pricing` page.
-- **Responsive Design & Loading States:** Adaptive sidebar and header navigation, route-level `loading.tsx` skeletons, and toast notifications via Sonner.
+### 6. Subscription and Billing
+
+SaveMyMoney includes three subscription tiers with server-side feature entitlement checks.
+
+- Razorpay subscription creation through server-side integration.
+- Payment signature verification.
+- Subscription cancellation handling.
+- Webhook signature verification.
+- Webhook event deduplication using PostgreSQL.
+- Server-side subscription entitlement checks through `getUserEntitlements` and `requireEntitlement`.
+
+**Payment integration note:** Razorpay is currently configured and demonstrated in Test Mode. The integration supports testing subscription checkout, payment verification, cancellation handling, and webhook processing. Live payment processing is not claimed.
+
+### 7. Authentication and Account Settings
+
+- Email and password authentication using Better Auth.
+- Session-based authentication.
+- Protected dashboard routes.
+- Profile management.
+- Subscription and billing settings.
+- Customizable monthly spending alert limits.
+- Light, Dark, and System themes.
+- Password and security settings.
+- Account deletion functionality.
+
+### 8. Responsive User Interface
+
+- Responsive layouts for desktop, tablet, and mobile.
+- Adaptive sidebar and header navigation.
+- Reusable UI components.
+- Route-level loading skeletons.
+- Toast notifications using Sonner.
+- Public landing page and dedicated pricing page.
 
 ---
 
 ## Tech Stack
 
 | Layer | Technologies |
-| :--- | :--- |
-| **Framework & Language** | Next.js `16.2.10` (App Router, Server Actions, API Routes), React `19.2.4`, TypeScript `^5` |
-| **Styling & UI** | Tailwind CSS `^4`, shadcn/ui (`base-vega`), `@base-ui/react`, Motion, `tw-animate-css`, Lucide React, React Icons, Sonner, Recharts |
-| **Database & ORM** | PostgreSQL (Neon), Prisma `^7.8.0` / `@prisma/client` `^7.10.0`, `@prisma/adapter-pg`, `pg` |
-| **Authentication** | Better Auth `^1.6.23` + `@better-auth/prisma-adapter` |
-| **AI & Voice** | Google GenAI SDK (`@google/genai` `^2.32.0`), Browser Web Speech API |
-| **Payments** | Razorpay Node SDK (`razorpay` `^2.9.8`) + Webhook Signature Verification |
-| **Forms & Validation** | React Hook Form `^7.82.0`, `@hookform/resolvers`, Zod `^4.4.3` |
-| **Testing & Tooling** | `tsx --test` (Node test runner), ESLint `^9` (`eslint-config-next`), Vercel |
+|---|---|
+| Framework | Next.js 16.2.10, React 19.2.4 |
+| Language | TypeScript 5 |
+| Styling | Tailwind CSS v4 |
+| UI Components | shadcn/ui, Base UI |
+| Animation | Motion |
+| Icons | Lucide React, React Icons |
+| Database | PostgreSQL (Neon) |
+| ORM | Prisma 7 |
+| Authentication | Better Auth |
+| AI Integration | Google Gemini API (`@google/genai`) |
+| Voice Input | Web Speech API |
+| Payments | Razorpay Node SDK |
+| Forms | React Hook Form |
+| Validation | Zod 4 |
+| Charts | Recharts |
+| Notifications | Sonner |
+| Testing | Node.js Test Runner, `tsx` |
+| Code Quality | ESLint 9 |
+| Deployment | Vercel |
+
+---
+
+## Subscription Plans
+
+| Feature | Free | Pro | Premium |
+|---|---|---|---|
+| Income & Expense Tracking | Yes | Yes | Yes |
+| Basic Dashboard | Yes | Yes | Yes |
+| Financial Goals | 1 active goal | Unlimited | Unlimited |
+| Cash Flow Analytics | Basic | Full | Full |
+| AI Quick Add | Available | Available | Available |
+| Spending Alerts | Available | Available | Available |
+| CSV / JSON Export | No | No | Yes |
+| Price | ₹0/month | ₹499/month | ₹999/month |
+
+*Subscription features are enforced through server-side entitlement checks. Razorpay checkout and webhook integration are currently tested using test credentials.*
 
 ---
 
@@ -81,46 +171,58 @@ SaveMyMoney helps individuals track income and expenses in INR (₹), log transa
 ```text
 save-my-money/
 ├── prisma/
-│   ├── migrations/              # Prisma PostgreSQL migrations
-│   └── schema.prisma            # User, Session, Account, Transaction, Goal, Subscription, WebhookEvent
+│   ├── migrations/
+│   └── schema.prisma
+│
 ├── src/
-│   ├── actions/                 # Next.js Server Actions (auth, dashboard, goals, reports, subscriptions, transactions)
+│   ├── actions/
+│   │   ├── auth
+│   │   ├── dashboard
+│   │   ├── goals
+│   │   ├── reports
+│   │   ├── subscriptions
+│   │   └── transactions
+│   │
 │   ├── app/
-│   │   ├── (auth)/              # Sign-in and sign-up routes
-│   │   ├── (dashboard)/         # Protected routes: /dashboard, /transaction, /goals, /reports, /settings
+│   │   ├── (auth)/
+│   │   ├── (dashboard)/
 │   │   ├── api/
-│   │   │   ├── auth/[...all]/   # Better Auth API handler
-│   │   │   ├── quick-add/parse/ # Gemini AI Quick Add parsing endpoint
-│   │   │   └── webhooks/razorpay/ # Razorpay webhook handler
-│   │   ├── pricing/             # Public pricing & FAQ page
+│   │   │   ├── auth/[...all]/
+│   │   │   ├── quick-add/parse/
+│   │   │   └── webhooks/razorpay/
+│   │   ├── pricing/
 │   │   ├── globals.css
 │   │   ├── layout.tsx
-│   │   └── page.tsx             # Landing page
+│   │   └── page.tsx
+│   │
 │   ├── components/
-│   │   ├── auth/                # Auth forms and layout
-│   │   ├── common/              # Shared skeletons
-│   │   ├── dashboard/           # QuickAdd, MicButton, SpendingAlert, SummaryCards, Charts, Tips
-│   │   ├── goals/               # Goal cards, dialogs, add-money flow, empty states
-│   │   ├── landing/             # Hero, AI highlight, DashboardPreview, Pricing, Testimonials, FAQ, Footer
-│   │   ├── layout/              # Sidebar and Header navigation
-│   │   ├── reports/             # Cash flow charts, category breakdown, export UI
-│   │   ├── settings/            # Profile, Billing, Preferences, Appearance, Security, DangerZone
-│   │   ├── transactions/        # Transaction summary, filters, pagination, add/edit dialogs
-│   │   └── ui/                  # Reusable shadcn/Base UI primitives
+│   │   ├── auth/
+│   │   ├── common/
+│   │   ├── dashboard/
+│   │   ├── goals/
+│   │   ├── landing/
+│   │   ├── layout/
+│   │   ├── reports/
+│   │   ├── settings/
+│   │   ├── transactions/
+│   │   └── ui/
+│   │
 │   ├── lib/
-│   │   ├── constants/           # Canonical transaction & goal categories
-│   │   ├── subscriptions/       # Plan configs & server-side entitlement guards
-│   │   ├── validators/          # Zod schemas for auth, goals, and transactions
-│   │   ├── auth.ts              # Better Auth server configuration
-│   │   ├── auth-client.ts       # Better Auth client helpers
-│   │   ├── gemini-quick-add.ts  # Gemini structured output parser & fallback
-│   │   ├── quick-add-parser.ts  # Deterministic local transaction parser
-│   │   ├── prisma.ts            # Prisma Client + PG adapter singleton
-│   │   └── razorpay.ts          # Razorpay client & HMAC signature verification
-│   └── types/                   # Shared TypeScript types
-├── tests/                       # Automated test suites (.test.mjs)
-├── .env.example                 # Environment variable template
-├── components.json              # shadcn/ui configuration
+│   │   ├── constants/
+│   │   ├── subscriptions/
+│   │   ├── validators/
+│   │   ├── auth.ts
+│   │   ├── auth-client.ts
+│   │   ├── gemini-quick-add.ts
+│   │   ├── quick-add-parser.ts
+│   │   ├── prisma.ts
+│   │   └── razorpay.ts
+│   │
+│   └── types/
+│
+├── tests/
+├── .env.example
+├── components.json
 ├── next.config.ts
 └── package.json
 ```
@@ -130,96 +232,209 @@ save-my-money/
 ## Getting Started
 
 ### Prerequisites
-- **Node.js** 20+ and **npm**
-- A **PostgreSQL** database (e.g., [Neon](https://neon.tech/))
-- **Google Gemini API Key** (for AI Quick Add parsing)
-- **Razorpay** test/live credentials and plan IDs (for Pro/Premium subscriptions)
 
-### 1. Clone & Install Dependencies
+Before running the project, make sure you have:
+
+- Node.js 20.9 or later.
+- npm.
+- A PostgreSQL database (Neon recommended).
+- A Google Gemini API key.
+- Razorpay test credentials and subscription plan IDs.
+
+### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/rishavkaushik70/save-my-money.git
+
 cd save-my-money
+```
+
+### 2. Install Dependencies
+
+```bash
 npm install
 ```
 
-### 2. Configure Environment Variables
+### 3. Configure Environment Variables
 
-Copy `.env.example` to `.env` and fill in your credentials:
+Create a `.env` file in the project root by copying the example file:
 
 ```bash
 cp .env.example .env
 ```
 
-Required variables in `.env`:
+Add the required environment variables.
+
+---
+
+## Environment Variables
 
 ```env
-# Database & ORM
-DATABASE_URL="postgresql://user:password@host/neondb?sslmode=require&channel_binding=require"
+# Database
+DATABASE_URL="your_postgresql_connection_string"
 
 # Better Auth
-BETTER_AUTH_SECRET="your_better_auth_secret_here"
+BETTER_AUTH_SECRET="your_better_auth_secret"
 BETTER_AUTH_URL="http://localhost:3000"
 NEXT_PUBLIC_APP_URL="http://localhost:3000"
 
-# Razorpay Subscriptions
-RAZORPAY_KEY_ID="rzp_test_..."
-RAZORPAY_KEY_SECRET="your_razorpay_key_secret_here"
-RAZORPAY_WEBHOOK_SECRET="your_razorpay_webhook_secret_here"
-RAZORPAY_PLAN_ID_PRO="plan_..."
-RAZORPAY_PLAN_ID_PREMIUM="plan_..."
+# Razorpay Test Mode
+RAZORPAY_KEY_ID="rzp_test_your_key_id"
+RAZORPAY_KEY_SECRET="your_razorpay_key_secret"
+RAZORPAY_WEBHOOK_SECRET="your_webhook_secret"
+RAZORPAY_PLAN_ID_PRO="your_pro_plan_id"
+RAZORPAY_PLAN_ID_PREMIUM="your_premium_plan_id"
 
-# Google Gemini Quick Add
-GEMINI_API_KEY="your_gemini_api_key_here"
+# Google Gemini
+GEMINI_API_KEY="your_gemini_api_key"
 GEMINI_MODEL="gemini-3.5-flash-lite"
 GEMINI_TIMEOUT_MS=25000
 ```
 
-> **Security Note:** Never prefix `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `GEMINI_API_KEY`, or `BETTER_AUTH_SECRET` with `NEXT_PUBLIC_`.
+**Important security notes:**
 
-### 3. Set Up the Database
+- Never commit your `.env` file to GitHub.
+- Never expose secret keys through `NEXT_PUBLIC_` environment variables.
+- Keep your Better Auth secret, Gemini API key, and Razorpay secrets on the server.
+- Configure the same required environment variables in your Vercel project before deployment.
+- Use Razorpay test credentials when testing the payment integration.
 
-Generate the Prisma client and apply migrations:
+*Make sure `GEMINI_MODEL` matches the model identifier supported by the Gemini API configuration you are using.*
+
+### 4. Set Up the Database
+
+Generate the Prisma Client:
 
 ```bash
 npx prisma generate
+```
+
+Apply existing migrations:
+
+```bash
 npx prisma migrate deploy
 ```
 
-### 4. Run the Development Server
+Make sure your PostgreSQL database is accessible through `DATABASE_URL`.
+
+### 5. Start the Development Server
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open:
+
+```text
+http://localhost:3000
+```
+
+The application should now be running locally.
 
 ---
 
 ## Available Scripts
 
 | Command | Description |
-| :--- | :--- |
+|---|---|
 | `npm run dev` | Starts the Next.js development server |
-| `npm run build` | Runs `prisma generate` and builds the production app |
-| `npm run start` | Starts the production Next.js server |
-| `npm run lint` | Runs ESLint across the codebase |
-| `npm test` | Runs all automated `.test.mjs` test suites using `tsx --test` |
-
-### Test Coverage (`tests/`)
-- `subscriptions.test.mjs` — Subscription tier configs, active/cancelled period logic, and entitlements
-- `transactions.test.mjs` — Transaction validation and operations
-- `quick-add-parser.test.mjs` — Deterministic natural-language parser tests
-- `quick-add-flow.test.mjs` — Quick Add review and submission flow
-- `gemini-quick-add.test.mjs` — Gemini Quick Add extraction and fallback behavior
-- `category-system.test.mjs` — Canonical category taxonomy and normalization
-- `voice-input.test.mjs` — Web Speech API language/hook behavior
-- `responsive-ui.test.mjs` — Responsive UI layout checks
+| `npm run build` | Generates Prisma Client and builds the application |
+| `npm run start` | Starts the production server |
+| `npm run lint` | Runs ESLint |
+| `npm test` | Runs automated tests |
 
 ---
 
-## API & Webhook Endpoints
+## Testing
 
-- `ALL /api/auth/[...all]` — Better Auth authentication & session endpoints
-- `POST /api/quick-add/parse` — Authenticated endpoint that parses natural-language expense/income text via Google Gemini into structured transaction drafts
-- `POST /api/webhooks/razorpay` — Verified Razorpay webhook listener that synchronizes subscription lifecycle states (`ACTIVE`, `AUTHENTICATED`, `PAST_DUE`, `PAUSED`, `HALTED`, `CANCELLED`, `EXPIRED`)
+The project includes automated test suites using the Node.js test runner and `tsx`.
+
+Run all tests:
+
+```bash
+npm test
+```
+
+Test suites include:
+
+| Test File | Purpose |
+|---|---|
+| `subscriptions.test.mjs` | Subscription plans, status logic, and entitlements |
+| `transactions.test.mjs` | Transaction validation and operations |
+| `quick-add-parser.test.mjs` | Rule-based natural-language parsing |
+| `quick-add-flow.test.mjs` | Quick Add review and submission workflow |
+| `gemini-quick-add.test.mjs` | Gemini extraction and fallback behavior |
+| `category-system.test.mjs` | Category taxonomy and normalization |
+| `voice-input.test.mjs` | Voice input language and hook behavior |
+| `responsive-ui.test.mjs` | Responsive UI checks |
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| ALL | `/api/auth/[...all]` | Better Auth authentication and session endpoints |
+| POST | `/api/quick-add/parse` | Authenticated Gemini-powered transaction parsing |
+| POST | `/api/webhooks/razorpay` | Razorpay subscription webhook processing |
+
+The Razorpay webhook handles subscription lifecycle events, including:
+
+- `ACTIVE`
+- `AUTHENTICATED`
+- `PAST_DUE`
+- `PAUSED`
+- `HALTED`
+- `CANCELLED`
+- `EXPIRED`
+
+Webhook requests are signature-verified, and processed events are deduplicated using stored webhook event records.
+
+---
+
+## Security Considerations
+
+Security-sensitive operations are handled on the server wherever applicable.
+
+- Better Auth manages authentication and sessions.
+- Protected dashboard functionality requires authenticated access.
+- Server-side validation is used for financial data operations.
+- Subscription entitlements are checked against database-backed subscription state.
+- Razorpay webhook signatures are verified before processing events.
+- Webhook event deduplication helps prevent duplicate event processing.
+- Gemini and Razorpay secret credentials are kept out of client-side environment variables.
+
+---
+
+## Known Limitations
+
+- Razorpay integration is currently demonstrated in Test Mode; live payment processing has not been claimed.
+- Voice input depends on browser support for the Web Speech API.
+- Gemini-powered Quick Add requires a valid API key and an available supported model. A local fallback parser is provided for supported parsing scenarios.
+- The application requires a configured PostgreSQL database and the required environment variables to run.
+
+---
+
+## Future Improvements
+
+Potential areas for further development:
+
+- More advanced financial insights and spending analysis.
+- Improved transaction categorization.
+- Additional financial reporting and export options.
+- Expanded automation for recurring financial activities.
+- Further enhancements to the mobile experience.
+
+---
+
+## Author
+
+**Rishabh Kaushik**
+
+- GitHub: https://github.com/rishavkaushik70
+- LinkedIn: https://linkedin.com/in/rishabh-kaushik-dev/
+- Portfolio: https://portfolio-rishabh-kaushik.vercel.app/
+
+---
+
+**SaveMyMoney** — Making personal finance tracking smarter, simpler, and more accessible.
