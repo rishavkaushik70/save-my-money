@@ -156,3 +156,41 @@ test("Transaction type switching preserves valid schema structure", async () => 
   assert.equal(convertedToIncome.success, true, "Switching transaction type from EXPENSE to INCOME must be valid");
   assert.equal(convertedToIncome.data?.type, "INCOME");
 });
+
+// Test 4: Specific Date Filter Matching
+test("matchesSpecificDate matches local calendar dates accurately without off-by-one drift", async () => {
+  const { matchesSpecificDate } = await import(
+    "../src/components/transactions/TransactionList/TransactionList.tsx"
+  );
+
+  assert.equal(
+    matchesSpecificDate(new Date("2026-12-09T00:00:00"), "2026-12-09"),
+    true,
+    "Midnight local date must match specific date",
+  );
+  assert.equal(
+    matchesSpecificDate(new Date("2026-12-09T23:59:59"), "2026-12-09"),
+    true,
+    "Late-night local date must match specific date",
+  );
+  assert.equal(
+    matchesSpecificDate(new Date("2026-12-08T23:59:59"), "2026-12-09"),
+    false,
+    "Previous day must not match",
+  );
+  assert.equal(
+    matchesSpecificDate(new Date("2026-12-10T00:00:00"), "2026-12-09"),
+    false,
+    "Next day must not match",
+  );
+  assert.equal(
+    matchesSpecificDate(new Date("2026-12-09T12:00:00"), ""),
+    true,
+    "Empty date filter should not exclude transactions",
+  );
+  assert.equal(
+    matchesSpecificDate(new Date("2026-12-09T12:00:00"), "invalid-date"),
+    false,
+    "Malformed date filter must safely return false",
+  );
+});

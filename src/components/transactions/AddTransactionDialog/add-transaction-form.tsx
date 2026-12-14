@@ -167,7 +167,7 @@ const AddTransactionForm = ({ initialData, onSuccess }: AddTransactionFormProps)
             {...form.register("title")}
           />
           {form.formState.errors.title && (
-            <p className="text-sm text-red-500">
+            <p className="text-sm text-rose-600 dark:text-[#FB7185]">
               {form.formState.errors.title.message}
             </p>
           )}
@@ -200,7 +200,7 @@ const AddTransactionForm = ({ initialData, onSuccess }: AddTransactionFormProps)
                   <Field orientation="horizontal">
                     <FieldContent>
                       <FieldTitle className="text-xs sm:text-sm font-semibold">
-                        <TrendingUp className="text-primary size-4 sm:size-5 shrink-0" />
+                        <TrendingUp className="text-emerald-600 dark:text-[#5EE89C] size-4 sm:size-5 shrink-0" />
                         Income
                       </FieldTitle>
                     </FieldContent>
@@ -213,7 +213,7 @@ const AddTransactionForm = ({ initialData, onSuccess }: AddTransactionFormProps)
                   <Field orientation="horizontal">
                     <FieldContent>
                       <FieldTitle className="text-xs sm:text-sm font-semibold">
-                        <TrendingDown className="text-red-500 size-4 sm:size-5 shrink-0" />
+                        <TrendingDown className="text-rose-600 dark:text-[#FB7185] size-4 sm:size-5 shrink-0" />
                         Expense
                       </FieldTitle>
                     </FieldContent>
@@ -226,7 +226,7 @@ const AddTransactionForm = ({ initialData, onSuccess }: AddTransactionFormProps)
           />
 
           {form.formState.errors.type && (
-            <p className="text-sm text-red-500">
+            <p className="text-sm text-rose-600 dark:text-[#FB7185]">
               {form.formState.errors.type.message}
             </p>
           )}
@@ -245,11 +245,11 @@ const AddTransactionForm = ({ initialData, onSuccess }: AddTransactionFormProps)
             className="h-11 sm:h-10 rounded-xl"
             {...form.register("amount")}
           />
-          <p id="amount-limit" className="text-xs text-muted-foreground">
+          <p id="amount-limit" className="text-xs text-slate-500 dark:text-[#5F7A6C]">
             Maximum ₹10,00,000 per transaction.
           </p>
           {form.formState.errors.amount && (
-            <p role="alert" className="text-sm text-red-500">
+            <p role="alert" className="text-sm text-rose-600 dark:text-[#FB7185]">
               {form.formState.errors.amount.message}
             </p>
           )}
@@ -287,7 +287,7 @@ const AddTransactionForm = ({ initialData, onSuccess }: AddTransactionFormProps)
           />
 
           {form.formState.errors.category && (
-            <p className="text-sm text-red-500">
+            <p className="text-sm text-rose-600 dark:text-[#FB7185]">
               {form.formState.errors.category.message}
             </p>
           )}
@@ -301,6 +301,7 @@ const AddTransactionForm = ({ initialData, onSuccess }: AddTransactionFormProps)
               <Input
                 id="transaction-date"
                 type="date"
+                className="[color-scheme:light] dark:[color-scheme:dark]"
                 max={new Date().toISOString().split("T")[0]}
                 value={formatDateForInput(field.value)}
                 onChange={(e) => {
@@ -311,7 +312,7 @@ const AddTransactionForm = ({ initialData, onSuccess }: AddTransactionFormProps)
             )}
           />
           {form.formState.errors.date && (
-            <p className="text-sm text-red-500">
+            <p className="text-sm text-rose-600 dark:text-[#FB7185]">
               {form.formState.errors.date.message}
             </p>
           )}
@@ -325,7 +326,7 @@ const AddTransactionForm = ({ initialData, onSuccess }: AddTransactionFormProps)
             {...form.register("description")}
           ></Textarea>
           {form.formState.errors.description && (
-            <p className="text-sm text-red-500">
+            <p className="text-sm text-rose-600 dark:text-[#FB7185]">
               {form.formState.errors.description.message}
             </p>
           )}

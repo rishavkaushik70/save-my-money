@@ -25,7 +25,7 @@ const TransactionPagination = ({
   }
 
   return (
-    <div className="border-t">
+    <div className="border-t border-slate-200/70 dark:border-[#1C3629]">
       <Pagination className="py-4">
         <PaginationContent>
           {/* Previous */}

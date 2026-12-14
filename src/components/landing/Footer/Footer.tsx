@@ -1,5 +1,6 @@
-import { ArrowRight, Bot } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { BrandMark } from "@/components/icons/BrandMark";
 
 const Footer = () => {
   return (
@@ -8,8 +9,8 @@ const Footer = () => {
         <div className="grid grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_0.8fr_1fr] lg:gap-12">
           <div>
             <Link href="#top" className="landing-brand inline-flex items-center gap-2.5">
-              <span className="landing-logo-mark flex size-10 items-center justify-center rounded-[14px]"><Bot className="size-6" /></span>
-              <span className="text-lg font-bold tracking-[-0.04em]">SaveMy<span className="landing-accent-text">Money</span></span>
+              <BrandMark />
+              <span className="text-lg font-bold tracking-[-0.04em] text-slate-900 dark:text-[#F4F9F6]">SaveMy<span className="text-emerald-600 dark:text-[#5EE89C]">Money</span></span>
             </Link>
             <p className="landing-muted mt-4 max-w-[280px] text-sm leading-6">
               A little more clarity for the money decisions you make every day.

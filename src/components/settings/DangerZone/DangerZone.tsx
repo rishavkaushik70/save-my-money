@@ -43,21 +43,21 @@ const DangerZone = () => {
   };
 
   return (
-    <section className="min-w-0 rounded-[26px] border border-red-200 bg-gradient-to-br from-white to-red-50/50 p-5 shadow-[0_16px_42px_-36px_rgba(127,29,29,0.35)] dark:border-red-950/70 dark:from-slate-900 dark:to-red-950/20 sm:p-6">
+    <section className="min-w-0 rounded-[26px] border border-rose-200/80 bg-white p-5 shadow-[0_4px_20px_-2px_rgba(16,24,40,0.04),0_2px_8px_-1px_rgba(16,24,40,0.02)] dark:border-[#FB7185]/25 dark:bg-[#0E1D16] dark:shadow-[0_18px_50px_-34px_rgba(0,0,0,0.85)] sm:p-6">
       <div className="mb-5">
-        <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-red-700 dark:text-red-400">Careful</p>
-        <h2 className="mt-1 text-xl font-bold tracking-tight text-red-950 dark:text-red-200">Danger zone</h2>
-        <p className="mt-1 text-sm leading-5 text-slate-600 dark:text-slate-400">Permanent account actions. Review what will be removed before continuing.</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-rose-600 dark:text-[#FB7185]">Careful</p>
+        <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-900 dark:text-[#F4F9F6]">Danger zone</h2>
+        <p className="mt-1 text-sm leading-5 text-slate-600 dark:text-[#9BB3A7]">Permanent account actions. Review what will be removed before continuing.</p>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-4 rounded-2xl border border-red-100 bg-white/80 p-4 dark:border-red-950/70 dark:bg-slate-950/60 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+      <div className="flex min-w-0 flex-col gap-4 rounded-2xl border border-rose-200 bg-rose-50/70 p-4 dark:border-[#FB7185]/20 dark:bg-[#13261D] sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="flex min-w-0 items-start gap-3">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-rose-200 bg-rose-100/70 text-rose-600 dark:border-[#FB7185]/25 dark:bg-[#FB7185]/10 dark:text-[#FB7185]">
             <Trash2 className="size-5" aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <p className="text-sm font-bold text-slate-900 dark:text-white">Delete account</p>
-            <p className="mt-0.5 max-w-2xl text-xs leading-5 text-slate-500 dark:text-slate-400">Remove your profile, transactions, and financial goals. This cannot be undone.</p>
+            <p className="text-sm font-bold text-slate-900 dark:text-[#F4F9F6]">Delete account</p>
+            <p className="mt-0.5 max-w-2xl text-xs leading-5 text-slate-600 dark:text-[#9BB3A7]">Remove your profile, transactions, and financial goals. This cannot be undone.</p>
           </div>
         </div>
 
@@ -69,17 +69,17 @@ const DangerZone = () => {
           }}
         >
           <DialogTrigger render={<Button type="button" variant="destructive" className="min-h-10 shrink-0 rounded-xl">Delete account</Button>} />
-          <DialogContent className="rounded-2xl border border-red-200 p-5 dark:border-red-950 sm:p-6">
+          <DialogContent className="rounded-2xl border border-rose-200 p-5 dark:border-[#FB7185]/30 sm:p-6">
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-2 text-xl font-bold text-red-700 dark:text-red-300">
+              <DialogTitle className="flex items-center gap-2 text-xl font-bold text-rose-600 dark:text-[#FB7185]">
                 <AlertTriangle className="size-5" aria-hidden="true" /> Delete your account?
               </DialogTitle>
               <DialogDescription>This permanently deletes your profile, transactions, and goals from this account.</DialogDescription>
             </DialogHeader>
 
-            <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900 dark:border-red-950 dark:bg-red-950/40 dark:text-red-200">
-              <p className="font-bold">This action cannot be undone.</p>
-              <ul className="mt-2 list-inside list-disc space-y-1 text-xs leading-5">
+            <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-slate-900 dark:border-[#FB7185]/25 dark:bg-[#FB7185]/10 dark:text-[#F4F9F6]">
+              <p className="font-bold text-rose-700 dark:text-[#FB7185]">This action cannot be undone.</p>
+              <ul className="mt-2 list-inside list-disc space-y-1 text-xs leading-5 text-slate-600 dark:text-[#9BB3A7]">
                 <li>Your profile and saved settings</li>
                 <li>All recorded transactions and goals</li>
                 <li>Active sessions for this account</li>
@@ -93,7 +93,7 @@ const DangerZone = () => {
                 value={confirmation}
                 onChange={(event) => setConfirmation(event.target.value)}
                 autoComplete="off"
-                className="h-11 rounded-xl border-red-200 focus-visible:ring-red-500 dark:border-red-950"
+                className="h-11 rounded-xl border-rose-300 focus-visible:ring-rose-500 dark:border-[#FB7185]/30 dark:focus-visible:ring-[#FB7185]"
               />
             </div>
 

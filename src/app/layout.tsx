@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { cn } from "../lib/utils";
 import { Toaster } from "sonner";
 
-const inter = Inter({ subsets: ["latin"] });
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -53,15 +63,32 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="light">
+    <html
+      lang="en"
+      className={cn(
+        "dark",
+        plusJakartaSans.variable,
+        jetbrainsMono.variable,
+      )}
+    >
       <body
         className={cn(
-          "min-h-screen font-sans antialiased grainy",
-          inter.className,
+          "min-h-screen bg-background font-sans text-foreground antialiased",
+          plusJakartaSans.className,
         )}
       >
         {children}
-        <Toaster richColors position="top-right" />
+        <Toaster
+          richColors
+          position="top-right"
+          toastOptions={{
+            style: {
+              background: "var(--popover)",
+              color: "var(--popover-foreground)",
+              borderColor: "var(--border)",
+            },
+          }}
+        />
       </body>
     </html>
   );

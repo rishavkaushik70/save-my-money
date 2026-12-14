@@ -8,16 +8,17 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        default:
+          "bg-emerald-600 text-white font-semibold hover:bg-emerald-700 shadow-xs dark:bg-[#5EE89C] dark:text-[#05140C] dark:hover:bg-[#4AD688] dark:shadow-[0_0_20px_rgba(94,232,156,0.2)]",
         outline:
-          "border-border bg-background shadow-xs hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+          "border border-slate-200 bg-white text-slate-700 shadow-xs hover:bg-slate-50 hover:text-slate-900 aria-expanded:bg-slate-100 dark:bg-[#0E1D16] dark:border-[#244233] dark:text-[#E6F2EC] dark:hover:bg-[#152B20] dark:hover:text-[#F4F9F6] dark:aria-expanded:bg-[#152B20]",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "bg-slate-100 border border-slate-200/60 text-slate-900 hover:bg-slate-200/70 aria-expanded:bg-slate-200/70 dark:bg-[#13261D] dark:border-[#1C3629] dark:text-[#F4F9F6] dark:hover:bg-[#183024] dark:aria-expanded:bg-[#183024]",
         ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+          "text-slate-600 hover:bg-slate-100 hover:text-slate-900 aria-expanded:bg-slate-100 dark:text-[#9BB3A7] dark:hover:bg-[#183024] dark:hover:text-[#F4F9F6] dark:aria-expanded:bg-[#183024]",
         destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-        link: "text-primary underline-offset-4 hover:underline",
+          "bg-rose-50 border border-rose-200 text-rose-600 hover:bg-rose-100 focus-visible:border-rose-400 focus-visible:ring-rose-500/20 dark:bg-[#FB7185]/10 dark:border-[#FB7185]/20 dark:text-[#FB7185] dark:hover:bg-[#FB7185]/20 dark:focus-visible:border-[#FB7185]/40 dark:focus-visible:ring-[#FB7185]/20",
+        link: "text-emerald-600 underline-offset-4 hover:underline dark:text-[#5EE89C]",
       },
       size: {
         default:

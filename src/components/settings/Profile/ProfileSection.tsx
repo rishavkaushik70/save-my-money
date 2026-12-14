@@ -126,35 +126,35 @@ const ProfileSection = ({ user }: ProfileSectionProps) => {
   };
 
   return (
-    <section className="settings-surface min-w-0 rounded-[26px] border border-slate-200/80 bg-white p-5 shadow-[0_16px_42px_-34px_rgba(15,23,42,0.45)] dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+    <section className="settings-surface min-w-0 rounded-[26px] border border-slate-200/80 bg-white p-5 shadow-[0_4px_20px_-2px_rgba(16,24,40,0.04),0_2px_8px_-1px_rgba(16,24,40,0.02)] dark:border-[#1C3629] dark:bg-[#0E1D16] dark:shadow-[0_18px_50px_-34px_rgba(0,0,0,0.85)] sm:p-6">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-emerald-700 dark:text-emerald-400">Account details</p>
-          <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-950 dark:text-white">Profile</h2>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Keep your personal details and profile photo up to date.</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-emerald-700 dark:text-[#5EE89C]">Account details</p>
+          <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-900 dark:text-[#F4F9F6]">Profile</h2>
+          <p className="mt-1 text-sm text-slate-600 dark:text-[#9BB3A7]">Keep your personal details and profile photo up to date.</p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:border-[#264D39] dark:bg-[#12291E] dark:text-[#5EE89C]">
           <Check className="size-3.5" /> Private account
         </span>
       </div>
 
       <div className="flex min-w-0 flex-col gap-6">
-        <div className="flex min-w-0 flex-col gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 flex-col gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-[#1C3629] dark:bg-[#13261D] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-center gap-4">
             <div className="relative shrink-0">
-              <Avatar className="size-[76px] ring-4 ring-white shadow-sm dark:ring-slate-800">
+              <Avatar className="size-[76px] ring-4 ring-slate-200 dark:ring-[#1C3629] shadow-sm">
                 {image && <AvatarImage src={image} alt={`${name || "Your"} profile`} />}
-                <AvatarFallback className="bg-emerald-100 text-xl font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                <AvatarFallback className="bg-emerald-100 text-xl font-bold text-emerald-700 dark:bg-[#12291E] dark:text-[#5EE89C]">
                   {name.trim().charAt(0).toUpperCase() || "U"}
                 </AvatarFallback>
               </Avatar>
-              <span className="absolute -bottom-1 -right-1 flex size-7 items-center justify-center rounded-full border-2 border-white bg-emerald-600 text-white dark:border-slate-800">
+              <span className="absolute -bottom-1 -right-1 flex size-7 items-center justify-center rounded-full border-2 border-white bg-emerald-600 text-white dark:border-[#0E1D16] dark:bg-[#5EE89C] dark:text-[#05140C]">
                 <Camera className="size-3.5" aria-hidden="true" />
               </span>
             </div>
             <div className="min-w-0">
-              <p className="font-semibold text-slate-900 dark:text-white">Profile picture</p>
-              <p className="mt-0.5 text-sm leading-5 text-slate-500 dark:text-slate-400">Square photos work best. Images are resized and saved in this browser.</p>
+              <p className="font-semibold text-slate-900 dark:text-[#F4F9F6]">Profile picture</p>
+              <p className="mt-0.5 text-sm leading-5 text-slate-600 dark:text-[#9BB3A7]">Square photos work best. Images are resized and saved in this browser.</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2 sm:justify-end">
@@ -169,7 +169,7 @@ const ProfileSection = ({ user }: ProfileSectionProps) => {
             <Button
               type="button"
               variant="outline"
-              className="rounded-xl border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"
+              className="rounded-xl border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-[#244233] dark:bg-[#0E1D16] dark:text-[#E6F2EC] dark:hover:bg-[#183024]"
               disabled={processingImage || saving}
               onClick={() => fileInputRef.current?.click()}
             >
@@ -180,7 +180,7 @@ const ProfileSection = ({ user }: ProfileSectionProps) => {
               <Button
                 type="button"
                 variant="ghost"
-                className="rounded-xl text-slate-500 hover:text-red-600 dark:text-slate-400"
+                className="rounded-xl text-slate-600 hover:bg-rose-50 hover:text-rose-600 dark:text-[#9BB3A7] dark:hover:bg-[#183024] dark:hover:text-[#FB7185]"
                 disabled={processingImage || saving}
                 onClick={handleRemoveImage}
               >
@@ -193,39 +193,39 @@ const ProfileSection = ({ user }: ProfileSectionProps) => {
 
         <div className="grid min-w-0 gap-4 sm:grid-cols-2">
           <div className="space-y-2">
-            <Label htmlFor="settings-name" className="text-sm font-semibold text-slate-700 dark:text-slate-200">Full name</Label>
+            <Label htmlFor="settings-name" className="text-sm font-semibold text-slate-900 dark:text-[#F4F9F6]">Full name</Label>
             <div className="relative">
-              <UserRound className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+              <UserRound className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400 dark:text-[#5F7A6C]" aria-hidden="true" />
               <Input
                 id="settings-name"
                 autoComplete="name"
                 value={name}
                 onChange={(event) => setName(event.target.value)}
                 placeholder="Your name"
-                className="h-11 rounded-xl border-slate-200 bg-white pl-10 dark:border-slate-700 dark:bg-slate-950"
+                className="h-11 rounded-xl border-slate-200 bg-white pl-10 text-slate-900 dark:border-[#1F3B2D] dark:bg-[#08140E] dark:text-[#F4F9F6]"
                 maxLength={80}
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="settings-email" className="text-sm font-semibold text-slate-700 dark:text-slate-200">Email address</Label>
+            <Label htmlFor="settings-email" className="text-sm font-semibold text-slate-900 dark:text-[#F4F9F6]">Email address</Label>
             <div className="relative">
-              <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+              <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400 dark:text-[#5F7A6C]" aria-hidden="true" />
               <Input
                 id="settings-email"
                 value={user.email ?? ""}
                 readOnly
                 aria-describedby="settings-email-hint"
-                className="h-11 rounded-xl border-slate-200 bg-slate-100/80 pl-10 text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400"
+                className="h-11 rounded-xl border-slate-200 bg-slate-100 pl-10 text-slate-500 dark:border-[#1C3629] dark:bg-[#13261D] dark:text-[#9BB3A7]"
               />
             </div>
-            <p id="settings-email-hint" className="text-xs text-slate-500 dark:text-slate-400">Email is used for sign-in and cannot be changed here.</p>
+            <p id="settings-email-hint" className="text-xs text-slate-500 dark:text-[#5F7A6C]">Email is used for sign-in and cannot be changed here.</p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Photo updates apply immediately; your name is saved to your account.</p>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-[#1C3629]">
+          <p className="text-xs text-slate-600 dark:text-[#9BB3A7]">Photo updates apply immediately; your name is saved to your account.</p>
           <Button
             type="button"
             onClick={() => void handleSave()}

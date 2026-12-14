@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { BrandMark } from "@/components/icons/BrandMark";
 import {
   ArrowUpRight,
-  Bot,
   ChartNoAxesCombined,
   LockKeyhole,
   Moon,
@@ -48,11 +48,9 @@ export default function AuthLayout({ children, mode }: AuthLayoutProps) {
 
       <header className="auth-header relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between">
         <Link href="/" className="auth-brand inline-flex items-center gap-2.5" aria-label="SaveMyMoney home">
-          <span className="auth-brand-mark flex size-10 items-center justify-center rounded-[14px]">
-            <Bot className="size-6" strokeWidth={2.25} />
-          </span>
-          <span className="text-[17px] font-bold tracking-[-0.04em] sm:text-lg">
-            SaveMy<span className="auth-accent-text">Money</span>
+          <BrandMark />
+          <span className="text-[17px] font-bold tracking-[-0.04em] text-slate-900 dark:text-[#F4F9F6] sm:text-lg">
+            SaveMy<span className="text-emerald-600 dark:text-[#5EE89C]">Money</span>
           </span>
         </Link>
 

@@ -21,7 +21,7 @@ const TransactionSummary = ({
         title="Total Transactions"
         amount={totalTransactions}
         icon={Wallet}
-        amountClassName="text-slate-900"
+        amountClassName="text-slate-900 dark:text-[#F4F9F6]"
         showCurrency={false}
       />
 
@@ -35,8 +35,8 @@ const TransactionSummary = ({
         title="Total Expenses"
         amount={totalExpense}
         icon={ArrowUpRight}
-        iconClassName="bg-red-500/10 text-red-500"
-        amountClassName="text-red-500"
+        iconClassName="border border-rose-200 bg-rose-50 text-rose-600 dark:border-[#FB7185]/20 dark:bg-[#FB7185]/10 dark:text-[#FB7185]"
+        amountClassName="text-rose-600 dark:text-[#FB7185]"
       />
     </section>
   );

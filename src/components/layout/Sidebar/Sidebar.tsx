@@ -1,6 +1,4 @@
-import { Bot, LogOut, Plus } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
+import { LogOut, Plus, ShieldCheck, TrendingUp, Wallet } from "lucide-react";
 import { headers } from "next/headers";
 
 import { logout } from "@/actions/auth";
@@ -11,6 +9,7 @@ import { AddTransactionDialog } from "@/components/transactions/AddTransactionDi
 
 import SidebarClient from "./SidebarClient";
 import SidebarNavigation from "./SidebarNavigation";
+import SidebarShell from "./SidebarShell";
 
 const Sidebar = async () => {
   const session = await auth.api.getSession({ headers: await headers() });
@@ -18,57 +17,51 @@ const Sidebar = async () => {
   const currentTier = entitlements?.tier ?? "FREE";
 
   return (
-    <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-y-auto border-r border-slate-200/80 bg-[#fbfdfc] px-3 py-4 dark:border-slate-800 dark:bg-slate-950 md:flex 2xl:w-72">
-      <Link href="/" className="block">
-        <div className="flex h-14 w-full items-center gap-3 border-b border-slate-200/70 px-2 pb-3 dark:border-slate-800">
-          <span className="flex size-10 items-center justify-center rounded-2xl bg-emerald-50 text-primary ring-1 ring-emerald-100">
-            <Bot className="size-6" aria-hidden="true" />
-          </span>
-          <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-            SaveMy<span className="text-primary">Money</span>
-          </span>
-        </div>
-      </Link>
-
+    <SidebarShell>
       <SidebarNavigation />
 
-      <div className="mx-1 mt-8 flex max-w-full flex-col gap-1 rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-100/80 via-emerald-50 to-white px-4 py-4 shadow-[0_12px_30px_-26px_rgba(5,150,105,0.8)] dark:border-emerald-900/70 dark:from-emerald-950/70 dark:via-slate-900 dark:to-slate-950">
-        <h2 className="max-w-[90%] text-sm font-bold leading-6 text-emerald-950 dark:text-emerald-100">
-          Build better money habits{" "}
+      <div className="dashboard-sidebar-promo mx-1 mt-8 flex max-w-full flex-col gap-3 rounded-3xl border px-4 py-4">
+        <div className="flex items-center gap-2">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 bg-white text-emerald-600 shadow-2xs dark:border-[#244233] dark:bg-[#13261D] dark:text-[#5EE89C]">
+            <Wallet className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+          </span>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-cyan-200/80 bg-white text-cyan-600 shadow-2xs dark:border-[#244233] dark:bg-[#13261D] dark:text-[#2DD4BF]">
+            <TrendingUp className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+          </span>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 bg-white text-emerald-600 shadow-2xs dark:border-[#244233] dark:bg-[#13261D] dark:text-[#5EE89C]">
+            <ShieldCheck className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+          </span>
+        </div>
+        <h2 className="dashboard-sidebar-promo-title max-w-[90%] text-sm font-bold leading-6">
+          Build better money habits
         </h2>
-        <p className="text-xs leading-5 text-slate-600 dark:text-slate-400">
+        <p className="dashboard-sidebar-promo-copy text-xs leading-5">
           Keep your everyday money in view and moving toward your goals.
         </p>
-        <Image
-          src="/Wallet.svg"
-          width={120}
-          height={120}
-          alt=""
-          aria-hidden="true"
-          className="mx-auto size-28 object-contain"
-        />
         <AddTransactionDialog>
-          <Button className="w-full gap-2 rounded-xl shadow-sm">
-            <Plus className="size-4" />
+          <Button className="w-full justify-center rounded-xl bg-emerald-600 text-white font-semibold shadow-sm hover:bg-emerald-700 dark:bg-[#5EE89C] dark:text-[#05140C] dark:shadow-[0_0_20px_rgba(94,232,156,0.2)] dark:hover:bg-[#4AD688]">
+            <Plus className="w-4 h-4 mr-1.5 stroke-[2.5]" aria-hidden="true" />
             Add transaction
           </Button>
         </AddTransactionDialog>
       </div>
 
-      <div className="mx-1 mt-auto max-w-full border-t border-slate-200 pt-4 dark:border-slate-800">
+      <div className="mx-1 mt-auto max-w-full border-t border-sidebar-border pt-4">
         <form action={logout}>
           <Button
             type="submit"
             variant="ghost"
-            className="w-full justify-start gap-3 rounded-xl font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-900"
+            className="dashboard-sidebar-link w-full justify-start gap-3 rounded-xl font-semibold"
           >
-            <LogOut className="size-5" aria-hidden="true" />
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg">
+              <LogOut className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            </span>
             Sign out
           </Button>
         </form>
         <SidebarClient user={session?.user} tier={currentTier} />
       </div>
-    </aside>
+    </SidebarShell>
   );
 };
 

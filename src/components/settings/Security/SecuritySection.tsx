@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/dialog";
 import { authClient } from "@/lib/auth-client";
 
-const comingSoon = "inline-flex shrink-0 items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400";
+const comingSoon = "inline-flex shrink-0 items-center rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-600 dark:border-[#244233] dark:bg-[#13261D] dark:text-[#9BB3A7]";
 
 const SecuritySection = () => {
   const [currentPassword, setCurrentPassword] = useState("");
@@ -71,27 +71,27 @@ const SecuritySection = () => {
   };
 
   return (
-    <section className="settings-surface min-w-0 rounded-[26px] border border-slate-200/80 bg-white p-5 shadow-[0_16px_42px_-34px_rgba(15,23,42,0.45)] dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+    <section className="settings-surface min-w-0 rounded-[26px] border border-slate-200/80 bg-white p-5 shadow-[0_4px_20px_-2px_rgba(16,24,40,0.04),0_2px_8px_-1px_rgba(16,24,40,0.02)] dark:border-[#1C3629] dark:bg-[#0E1D16] dark:shadow-[0_18px_50px_-34px_rgba(0,0,0,0.85)] sm:p-6">
       <div className="mb-4">
-        <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-emerald-700 dark:text-emerald-400">Account protection</p>
-        <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-950 dark:text-white">Security</h2>
-        <p className="mt-1 text-sm leading-5 text-slate-500 dark:text-slate-400">Review sign-in options and keep your account protected.</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-emerald-700 dark:text-[#5EE89C]">Account protection</p>
+        <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-900 dark:text-[#F4F9F6]">Security</h2>
+        <p className="mt-1 text-sm leading-5 text-slate-600 dark:text-[#9BB3A7]">Review sign-in options and keep your account protected.</p>
       </div>
 
-      <div className="divide-y divide-slate-100 dark:divide-slate-800">
+      <div className="divide-y divide-slate-100 dark:divide-[#1C3629]">
         <div className="flex min-w-0 flex-col gap-4 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-600 dark:border-[#244233] dark:bg-[#13261D] dark:text-[#5EE89C]">
               <KeyRound className="size-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-bold text-slate-900 dark:text-white">Password</p>
-              <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">Change your password and sign out other active sessions.</p>
+              <p className="text-sm font-bold text-slate-900 dark:text-[#F4F9F6]">Password</p>
+              <p className="mt-0.5 text-xs leading-5 text-slate-600 dark:text-[#9BB3A7]">Change your password and sign out other active sessions.</p>
             </div>
           </div>
           <Dialog open={passwordDialogOpen} onOpenChange={setPasswordDialogOpen}>
-            <DialogTrigger render={<Button type="button" variant="outline" className="min-h-10 shrink-0 rounded-xl border-slate-200 dark:border-slate-700">Change password</Button>} />
-            <DialogContent className="rounded-2xl border border-slate-200 p-5 dark:border-slate-700 sm:p-6">
+            <DialogTrigger render={<Button type="button" variant="outline" className="min-h-10 shrink-0 rounded-xl border-slate-200 dark:border-[#244233]">Change password</Button>} />
+            <DialogContent className="rounded-2xl border border-slate-200 p-5 dark:border-[#1C3629] sm:p-6">
               <DialogHeader>
                 <DialogTitle className="text-xl font-bold tracking-tight">Change password</DialogTitle>
                 <DialogDescription>Enter your current password, then choose a strong new one.</DialogDescription>
@@ -118,30 +118,30 @@ const SecuritySection = () => {
         </div>
 
         <div className="flex min-w-0 items-center gap-3 py-4">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-violet-50 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-teal-200 bg-teal-50 text-teal-600 dark:border-[#244233] dark:bg-[#13261D] dark:text-[#2DD4BF]">
             <ShieldCheck className="size-5" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-bold text-slate-900 dark:text-white">Two-factor authentication</p>
-            <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">Add a second verification step when this sign-in flow is ready.</p>
+            <p className="text-sm font-bold text-slate-900 dark:text-[#F4F9F6]">Two-factor authentication</p>
+            <p className="mt-0.5 text-xs leading-5 text-slate-600 dark:text-[#9BB3A7]">Add a second verification step when this sign-in flow is ready.</p>
           </div>
           <span className={comingSoon}>Coming soon</span>
         </div>
 
         <div className="grid gap-3 pt-4 sm:grid-cols-2">
-          <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-950/50">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"><FaChrome className="size-5" aria-hidden="true" /></span>
+          <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3.5 dark:border-[#1C3629] dark:bg-[#13261D]">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-800 dark:border-[#244233] dark:bg-[#0E1D16] dark:text-[#F4F9F6]"><FaChrome className="size-5" aria-hidden="true" /></span>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold text-slate-900 dark:text-white">Google</p>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Google sign-in setup will be added later.</p>
+              <p className="text-sm font-bold text-slate-900 dark:text-[#F4F9F6]">Google</p>
+              <p className="mt-0.5 text-xs text-slate-600 dark:text-[#9BB3A7]">Google sign-in setup will be added later.</p>
             </div>
             <span className={comingSoon}>Soon</span>
           </div>
-          <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-950/50">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"><FaGithub className="size-5" aria-hidden="true" /></span>
+          <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3.5 dark:border-[#1C3629] dark:bg-[#13261D]">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-800 dark:border-[#244233] dark:bg-[#0E1D16] dark:text-[#F4F9F6]"><FaGithub className="size-5" aria-hidden="true" /></span>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold text-slate-900 dark:text-white">GitHub</p>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">GitHub sign-in setup will be added later.</p>
+              <p className="text-sm font-bold text-slate-900 dark:text-[#F4F9F6]">GitHub</p>
+              <p className="mt-0.5 text-xs text-slate-600 dark:text-[#9BB3A7]">GitHub sign-in setup will be added later.</p>
             </div>
             <span className={comingSoon}>Soon</span>
           </div>

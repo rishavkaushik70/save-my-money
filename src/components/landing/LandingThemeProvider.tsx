@@ -1,6 +1,12 @@
 "use client";
 
-import { createContext, useCallback, useContext, useSyncExternalStore } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useSyncExternalStore,
+} from "react";
 
 type LandingTheme = "light" | "dark";
 
@@ -18,10 +24,10 @@ function readTheme(): LandingTheme {
 
     if (savedTheme === "dark" || savedTheme === "light") return savedTheme;
   } catch {
-    return volatileTheme ?? "light";
+    return volatileTheme ?? "dark";
   }
 
-  return volatileTheme ?? "light";
+  return volatileTheme ?? "dark";
 }
 
 function subscribeToTheme(onChange: () => void) {
@@ -30,12 +36,12 @@ function subscribeToTheme(onChange: () => void) {
 
   return () => {
     window.removeEventListener("storage", onChange);
-    window.removeEventListener(THEME_CHANGE_EVENT, onChange);
+    window.removeEventListener("THEME_CHANGE_EVENT", onChange);
   };
 }
 
 function getServerTheme(): LandingTheme {
-  return "light";
+  return "dark";
 }
 
 export function useLandingTheme() {
@@ -64,6 +70,13 @@ export default function LandingThemeProvider({
     }
 
     window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
+  }, [theme]);
+
+  useEffect(() => {
+    const isDark = theme === "dark";
+    document.documentElement.classList.toggle("dark", isDark);
+    document.documentElement.classList.toggle("light", !isDark);
+    document.documentElement.style.colorScheme = theme;
   }, [theme]);
 
   return (

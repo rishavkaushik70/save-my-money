@@ -16,6 +16,7 @@ export type PersonalSettings = {
   monthlyExpenseAlerts: boolean;
   goalReminders: boolean;
   monthlyExpenseLimit: number;
+  themeVersion?: number;
 };
 
 type SettingsContextValue = {
@@ -26,11 +27,14 @@ type SettingsContextValue = {
   setAvatarImage: (image: string | null) => boolean;
 };
 
+const THEME_VERSION = 3;
+
 const DEFAULT_SETTINGS: PersonalSettings = {
-  appearance: "system",
+  appearance: "dark",
   monthlyExpenseAlerts: true,
   goalReminders: true,
   monthlyExpenseLimit: 100_000,
+  themeVersion: THEME_VERSION,
 };
 
 const SettingsContext = createContext<SettingsContextValue | null>(null);
@@ -41,11 +45,12 @@ function parseSettings(raw: string | null): PersonalSettings {
 
   try {
     const value = JSON.parse(raw) as Partial<PersonalSettings>;
-    const appearance = ["light", "dark", "system"].includes(
-      value.appearance ?? "",
-    )
-      ? (value.appearance as AppearanceMode)
-      : DEFAULT_SETTINGS.appearance;
+    const hasCurrentTheme = value.themeVersion === THEME_VERSION;
+    const appearance =
+      hasCurrentTheme &&
+      ["light", "dark", "system"].includes(value.appearance ?? "")
+        ? (value.appearance as AppearanceMode)
+        : DEFAULT_SETTINGS.appearance;
     const monthlyExpenseLimit = Number(value.monthlyExpenseLimit);
 
     return {
@@ -62,6 +67,7 @@ function parseSettings(raw: string | null): PersonalSettings {
         Number.isFinite(monthlyExpenseLimit) && monthlyExpenseLimit >= 5_000
           ? Math.min(monthlyExpenseLimit, 100_000_000)
           : DEFAULT_SETTINGS.monthlyExpenseLimit,
+      themeVersion: THEME_VERSION,
     };
   } catch {
     return DEFAULT_SETTINGS;
@@ -134,15 +140,18 @@ export function SettingsProvider({
     applyAppearance(settings.appearance);
 
     if (settings.appearance !== "system") return;
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleSystemThemeChange = () => applyAppearance("system");
-    mediaQuery.addEventListener("change", handleSystemThemeChange);
-    return () =>
-      mediaQuery.removeEventListener("change", handleSystemThemeChange);
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleChange = () => applyAppearance("system");
+    media.addEventListener("change", handleChange);
+    return () => media.removeEventListener("change", handleChange);
   }, [hydratedKey, settings, storageKey]);
 
   const updateSettings = useCallback((patch: Partial<PersonalSettings>) => {
-    setSettings((current) => ({ ...current, ...patch }));
+    setSettings((current) => ({
+      ...current,
+      ...patch,
+      themeVersion: THEME_VERSION,
+    }));
   }, []);
 
   const setAvatarImage = useCallback(

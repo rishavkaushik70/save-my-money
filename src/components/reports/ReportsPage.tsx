@@ -79,15 +79,15 @@ type TrendPoint = {
   expenses: number;
 };
 
-const CATEGORY_COLORS = [
-  "#059669",
-  "#6366f1",
-  "#f59e0b",
-  "#0ea5e9",
-  "#ec4899",
-  "#8b5cf6",
-  "#14b8a6",
-  "#f97316",
+const CATEGORY_BAR_CLASSES = [
+  "bg-emerald-600 dark:bg-[#5EE89C]",
+  "bg-emerald-500 dark:bg-[#34D399]",
+  "bg-teal-500 dark:bg-[#2DD4BF]",
+  "bg-blue-600 dark:bg-[#60A5FA]",
+  "bg-amber-500 dark:bg-[#FBBF24]",
+  "bg-rose-600 dark:bg-[#FB7185]",
+  "bg-violet-600 dark:bg-[#A78BFA]",
+  "bg-cyan-600 dark:bg-[#22D3EE]",
 ];
 
 const formatCurrency = (amount: number) =>
@@ -220,22 +220,20 @@ function MetricCard({
   tone: "emerald" | "rose" | "violet" | "blue";
 }) {
   const tones = {
-    emerald:
-      "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300",
-    rose: "bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300",
-    violet:
-      "bg-violet-100 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300",
-    blue: "bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300",
+    emerald: "border border-emerald-200 bg-emerald-50 text-emerald-600 dark:border-[#244233] dark:bg-[#13261D] dark:text-[#5EE89C]",
+    rose: "border border-rose-200 bg-rose-50 text-rose-600 dark:border-[#FB7185]/20 dark:bg-[#FB7185]/10 dark:text-[#FB7185]",
+    violet: "border border-teal-200 bg-teal-50 text-teal-600 dark:border-[#244233] dark:bg-[#13261D] dark:text-[#2DD4BF]",
+    blue: "border border-sky-200 bg-sky-50 text-sky-600 dark:border-sky-400/20 dark:bg-sky-400/10 dark:text-sky-400",
   };
 
   return (
-    <article className="group relative min-w-0 overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md sm:p-5 dark:bg-[#111b16] dark:hover:border-emerald-800">
+    <article className="group relative min-w-0 overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_4px_20px_-2px_rgba(16,24,40,0.04),0_2px_8px_-1px_rgba(16,24,40,0.02)] transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md dark:border-[#1C3629] dark:bg-[#0E1D16] dark:shadow-[0_18px_50px_-34px_rgba(0,0,0,0.85)] dark:hover:border-[#5EE89C]/35 sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-[#5F7A6C]">
             {title}
           </p>
-          <p className="mt-3 break-words text-2xl font-bold leading-tight tracking-tight text-slate-950 tabular-nums sm:text-3xl dark:text-slate-100">
+          <p className="mt-3 break-words text-2xl font-bold leading-tight tracking-tight text-slate-900 dark:text-[#F4F9F6] tabular-nums sm:text-3xl">
             {value}
           </p>
         </div>
@@ -245,7 +243,7 @@ function MetricCard({
           <Icon className="size-5" aria-hidden="true" />
         </span>
       </div>
-      <p className="mt-3 text-xs font-medium leading-5 text-slate-500">{detail}</p>
+      <p className="mt-3 text-xs font-medium leading-5 text-slate-600 dark:text-[#9BB3A7]">{detail}</p>
     </article>
   );
 }
@@ -368,17 +366,17 @@ function ReportsPage({
   };
 
   return (
-    <div className="min-w-0 w-full space-y-5 bg-slate-50 px-4 pb-8 pt-5 dark:bg-slate-950 sm:space-y-6 sm:px-6 sm:pt-6 lg:px-8 2xl:px-10">
-      <header className="flex min-w-0 flex-col justify-between gap-4 rounded-3xl border border-emerald-100 bg-gradient-to-br from-white via-white to-emerald-50/80 p-5 shadow-sm sm:p-6 lg:flex-row lg:items-center dark:border-slate-800 dark:from-[#111b16] dark:via-[#111b16] dark:to-[#102a20]">
+    <div className="min-w-0 w-full space-y-5 bg-[#F8FAFC] px-4 pb-8 pt-5 dark:bg-[#08140E] sm:space-y-6 sm:px-6 sm:pt-6 lg:px-8 2xl:px-10">
+      <header className="flex min-w-0 flex-col justify-between gap-4 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_20px_-2px_rgba(16,24,40,0.04),0_2px_8px_-1px_rgba(16,24,40,0.02)] dark:border-[#1C3629] dark:bg-[#0E1D16] dark:shadow-[0_18px_50px_-34px_rgba(0,0,0,0.85)] sm:p-6 lg:flex-row lg:items-center">
         <div className="min-w-0">
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-emerald-100/80 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
+          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-700 dark:border-[#264D39] dark:bg-[#12291E] dark:text-[#5EE89C]">
             <ChartNoAxesCombined className="size-3.5" aria-hidden="true" />
             Your money, in focus · {tier} Plan
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-slate-100">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F4F9F6] sm:text-3xl">
             Financial reports
           </h1>
-          <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">
+          <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600 dark:text-[#9BB3A7]">
             Follow your cash flow, understand your spending, and see how your savings goals are moving.
           </p>
         </div>
@@ -390,10 +388,10 @@ function ReportsPage({
           >
             <SelectTrigger
               aria-label="Choose report date range"
-              className="h-11 w-full rounded-xl border-slate-200 bg-white text-slate-900 shadow-sm sm:w-44 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100"
+              className="h-11 w-full rounded-xl border-slate-200 bg-white text-slate-900 shadow-sm dark:border-[#1F3B2D] dark:bg-[#08140E] dark:text-[#F4F9F6] sm:w-44"
             >
               <CalendarRange
-                className="size-4 text-emerald-700 dark:text-emerald-300"
+                className="size-4 text-emerald-600 dark:text-[#5EE89C]"
                 aria-hidden="true"
               />
               <SelectValue>{selectedRangeLabel}</SelectValue>
@@ -409,14 +407,14 @@ function ReportsPage({
           <Button
             type="button"
             variant="outline"
-            className="h-11 rounded-xl border-emerald-200 bg-white text-emerald-800 shadow-sm hover:bg-emerald-50 dark:border-emerald-900 dark:bg-slate-900/70 dark:text-emerald-300 dark:hover:bg-emerald-950/50"
+            className="h-11 rounded-xl border-slate-200 bg-white text-slate-700 shadow-sm hover:border-emerald-300 hover:bg-slate-50 dark:border-[#244233] dark:bg-[#13261D] dark:text-[#E6F2EC] dark:hover:border-[#5EE89C]/40 dark:hover:bg-[#183024]"
             onClick={handleExport}
             disabled={!hasTransactions || isExporting}
           >
             <Download aria-hidden="true" />
             {isExporting ? "Exporting…" : "Export CSV"}
             {!hasExportReports && (
-              <span className="ml-1 inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/80 dark:text-amber-300">
+              <span className="ml-1 inline-flex items-center gap-1 rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-700 dark:border-[#FBBF24]/25 dark:bg-[#FBBF24]/10 dark:text-[#FBBF24]">
                 <Crown className="size-2.5" />
                 Premium
               </span>
@@ -460,25 +458,25 @@ function ReportsPage({
       </section>
 
       {!hasAdvancedReports ? (
-        <section className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-br from-white via-emerald-50/40 to-white p-7 text-center shadow-sm dark:border-slate-800 dark:from-[#111b16] dark:via-[#102a20]/40 dark:to-[#111b16] sm:p-12">
+        <section className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-7 text-center shadow-[0_4px_20px_-2px_rgba(16,24,40,0.04),0_2px_8px_-1px_rgba(16,24,40,0.02)] dark:border-[#1C3629] dark:bg-[#0E1D16] dark:shadow-[0_18px_50px_-34px_rgba(0,0,0,0.85)] sm:p-12">
           <div className="mx-auto flex max-w-lg flex-col items-center">
-            <span className="flex size-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-800 shadow-xs dark:bg-emerald-950/80 dark:text-emerald-300">
+            <span className="flex size-14 items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-600 shadow-xs dark:border-[#244233] dark:bg-[#13261D] dark:text-[#5EE89C]">
               <Lock className="size-7" />
             </span>
-            <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-100/80 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
+            <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-700 dark:border-[#264D39] dark:bg-[#12291E] dark:text-[#5EE89C]">
               <Crown className="size-3.5" />
               Pro & Premium Analytics
             </div>
-            <h2 className="mt-4 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-slate-100">
+            <h2 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F4F9F6] sm:text-3xl">
               Unlock Advanced Analytics & Trends
             </h2>
-            <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-              You are currently viewing basic summary metrics. Upgrade to <strong>Pro (₹499/mo)</strong> or <strong>Premium</strong> to unlock interactive income vs expenses bar charts, monthly cash flow trends, category distributions, and automated savings analysis.
+            <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-[#9BB3A7]">
+              You are currently viewing basic summary metrics. Upgrade to <strong className="text-slate-900 dark:text-[#F4F9F6]">Pro (₹499/mo)</strong> or <strong className="text-slate-900 dark:text-[#F4F9F6]">Premium</strong> to unlock interactive income vs expenses bar charts, monthly cash flow trends, category distributions, and automated savings analysis.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/pricing"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 dark:bg-[#5EE89C] dark:text-[#05140C] dark:shadow-[0_0_20px_rgba(94,232,156,0.2)] dark:hover:bg-[#4AD688]"
               >
                 <Sparkles className="size-4" />
                 Upgrade to Pro
@@ -489,16 +487,16 @@ function ReportsPage({
       ) : (
         <>
           <section className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1.55fr)_minmax(18rem,0.85fr)]">
-        <article className="min-w-0 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-[#111b16]">
+        <article className="min-w-0 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_4px_20px_-2px_rgba(16,24,40,0.04),0_2px_8px_-1px_rgba(16,24,40,0.02)] dark:border-[#1C3629] dark:bg-[#0E1D16] dark:shadow-[0_18px_50px_-34px_rgba(0,0,0,0.85)] sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-300">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-700 dark:text-[#5EE89C]">
                 Cash flow
               </p>
-              <h2 className="mt-1 text-lg font-bold tracking-tight text-slate-950 dark:text-slate-100">
+              <h2 className="mt-1 text-lg font-bold tracking-tight text-slate-900 dark:text-[#F4F9F6]">
                 Income vs expenses
               </h2>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-xs text-slate-600 dark:text-[#9BB3A7]">
                 {range === "THIS_MONTH"
                   ? "Daily totals for this month"
                   : range === "ALL_TIME"
@@ -506,9 +504,9 @@ function ReportsPage({
                     : `Monthly totals · ${selectedRangeLabel.toLowerCase()}`}
               </p>
             </div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-              <span className="size-2 rounded-full bg-emerald-500" /> Income
-              <span className="ml-1 size-2 rounded-full bg-rose-500" /> Expenses
+            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:border-[#1C3629] dark:bg-[#13261D] dark:text-[#9BB3A7]">
+              <span className="size-2 rounded-full bg-emerald-600 dark:bg-[#5EE89C]" /> Income
+              <span className="ml-1 size-2 rounded-full bg-rose-600 dark:bg-[#FB7185]" /> Expenses
             </span>
           </div>
 
@@ -547,20 +545,20 @@ function ReportsPage({
                       name,
                     ]}
                     contentStyle={{
-                      backgroundColor: "var(--popover)",
+                      backgroundColor: "var(--card)",
                       borderColor: "var(--border)",
                       borderRadius: "14px",
-                      color: "var(--popover-foreground)",
-                      boxShadow: "0 10px 30px -16px rgba(15, 23, 42, 0.4)",
+                      color: "var(--foreground)",
+                      boxShadow: "0 14px 36px -16px rgba(15, 23, 42, 0.25)",
                     }}
-                    itemStyle={{ color: "var(--popover-foreground)" }}
-                    cursor={{ fill: "rgba(16, 185, 129, 0.08)" }}
+                    itemStyle={{ color: "var(--foreground)" }}
+                    cursor={{ fill: "color-mix(in srgb, var(--primary) 10%, transparent)" }}
                   />
                   <Legend
                     verticalAlign="bottom"
                     height={30}
                     formatter={(value) => (
-                      <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                      <span className="text-xs font-medium text-slate-600 dark:text-[#9BB3A7]">
                         {value}
                       </span>
                     )}
@@ -568,14 +566,14 @@ function ReportsPage({
                   <Bar
                     dataKey="income"
                     name="Income"
-                    fill="#10b981"
+                    fill="var(--primary)"
                     radius={[6, 6, 0, 0]}
                     maxBarSize={36}
                   />
                   <Bar
                     dataKey="expenses"
                     name="Expenses"
-                    fill="#fb7185"
+                    fill="var(--destructive)"
                     radius={[6, 6, 0, 0]}
                     maxBarSize={36}
                   />
@@ -583,23 +581,23 @@ function ReportsPage({
               </ResponsiveContainer>
             </div>
           ) : (
-            <div className="mt-4 flex min-h-72 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-5 text-center dark:border-slate-700 dark:bg-slate-900/50">
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
+            <div className="mt-4 flex min-h-72 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50/75 px-5 text-center dark:border-[#264D39] dark:bg-[#13261D]">
+              <span className="flex size-12 items-center justify-center rounded-2xl border border-emerald-200 bg-white text-emerald-600 dark:border-[#244233] dark:bg-[#0E1D16] dark:text-[#5EE89C]">
                 <ReceiptText className="size-6" aria-hidden="true" />
               </span>
-              <h3 className="mt-3 text-sm font-bold text-slate-900 dark:text-slate-100">
+              <h3 className="mt-3 text-sm font-bold text-slate-900 dark:text-[#F4F9F6]">
                 {periodTransactions.length > 0 && range === "ALL_TIME"
                   ? "No cash flow in the latest 12 months"
                   : `No activity in ${selectedRangeLabel.toLowerCase()}`}
               </h3>
-              <p className="mt-1 max-w-sm text-xs leading-5 text-slate-500 dark:text-slate-400">
+              <p className="mt-1 max-w-sm text-xs leading-5 text-slate-600 dark:text-[#9BB3A7]">
                 {periodTransactions.length > 0 && range === "ALL_TIME"
                   ? "Your totals and activity below still include your full transaction history."
                   : "Add income or expenses to see your cash flow report here."}
               </p>
               <Link
                 href="/transaction"
-                className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-emerald-800 hover:text-emerald-950 dark:text-emerald-300 dark:hover:text-emerald-200"
+                className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-800 dark:text-[#5EE89C] dark:hover:text-[#4AD688]"
               >
                 Go to transactions
                 <ArrowRight className="size-3.5" aria-hidden="true" />
@@ -608,20 +606,20 @@ function ReportsPage({
           )}
         </article>
 
-        <article className="min-w-0 rounded-3xl border border-slate-200/80 bg-gradient-to-br from-white via-white to-emerald-50/60 p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:from-[#111b16] dark:via-[#111b16] dark:to-[#102a20]">
+        <article className="min-w-0 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_4px_20px_-2px_rgba(16,24,40,0.04),0_2px_8px_-1px_rgba(16,24,40,0.02)] dark:border-[#1C3629] dark:bg-[#0E1D16] dark:shadow-[0_18px_50px_-34px_rgba(0,0,0,0.85)] sm:p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-300">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-700 dark:text-[#5EE89C]">
                 Where it goes
               </p>
-              <h2 className="mt-1 text-lg font-bold tracking-tight text-slate-950 dark:text-slate-100">
+              <h2 className="mt-1 text-lg font-bold tracking-tight text-slate-900 dark:text-[#F4F9F6]">
                 Spending by category
               </h2>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-xs text-slate-600 dark:text-[#9BB3A7]">
                 {formatCurrency(totalExpenses)} across this period
               </p>
             </div>
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-600 dark:border-[#244233] dark:bg-[#13261D] dark:text-[#5EE89C]">
               <Target className="size-5" aria-hidden="true" />
             </span>
           </div>
@@ -632,32 +630,30 @@ function ReportsPage({
                 const percentage = totalExpenseForMix
                   ? (item.amount / totalExpenseForMix) * 100
                   : 0;
-                const color = CATEGORY_COLORS[index % CATEGORY_COLORS.length];
+                const colorClass = CATEGORY_BAR_CLASSES[index % CATEGORY_BAR_CLASSES.length];
                 return (
                   <div key={item.category}>
                     <div className="mb-1.5 flex items-center justify-between gap-3 text-sm">
                       <div className="flex min-w-0 items-center gap-2">
                         <span
-                          className="size-2.5 shrink-0 rounded-full"
-                          style={{ backgroundColor: color }}
+                          className={`size-2.5 shrink-0 rounded-full ${colorClass}`}
                         />
-                        <span className="truncate font-semibold text-slate-800 dark:text-slate-200">
+                        <span className="truncate font-semibold text-slate-900 dark:text-[#F4F9F6]">
                           {item.category}
                         </span>
                       </div>
-                      <span className="shrink-0 text-right text-xs font-bold tabular-nums text-slate-700 dark:text-slate-300">
+                      <span className="shrink-0 text-right text-xs font-bold tabular-nums text-slate-900 dark:text-[#F4F9F6]">
                         {formatCurrency(item.amount)}
-                        <span className="ml-1.5 font-medium text-slate-400">
+                        <span className="ml-1.5 font-medium text-slate-500 dark:text-[#5F7A6C]">
                           {Math.round(percentage)}%
                         </span>
                       </span>
                     </div>
-                    <div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                    <div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-[#162C21]">
                       <div
-                        className="h-full rounded-full transition-[width] duration-500"
+                        className={`h-full rounded-full transition-[width] duration-500 ${colorClass}`}
                         style={{
                           width: `${Math.max(percentage, item.amount > 0 ? 2 : 0)}%`,
-                          backgroundColor: color,
                         }}
                       />
                     </div>
@@ -665,41 +661,41 @@ function ReportsPage({
                 );
               })}
               {allExpenseCategories.length > 6 && (
-                <p className="pt-1 text-xs text-slate-500 dark:text-slate-400">
+                <p className="pt-1 text-xs text-slate-600 dark:text-[#9BB3A7]">
                   Showing your 6 highest spending categories.
                 </p>
               )}
             </div>
           ) : (
-            <div className="mt-6 rounded-2xl border border-dashed border-slate-200 bg-white/70 px-4 py-8 text-center dark:border-slate-700 dark:bg-slate-900/40">
-              <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+            <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-slate-50/75 px-4 py-8 text-center dark:border-[#264D39] dark:bg-[#13261D]">
+              <p className="text-sm font-semibold text-slate-900 dark:text-[#F4F9F6]">
                 No expenses in this range
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-xs text-slate-600 dark:text-[#9BB3A7]">
                 Your expense categories will appear here when recorded.
               </p>
             </div>
           )}
 
-          <div className="mt-6 border-t border-slate-200/80 pt-4 dark:border-slate-700">
+          <div className="mt-6 border-t border-slate-100 pt-4 dark:border-[#1C3629]">
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-[#5F7A6C]">
                   Largest expense
                 </p>
                 {largestExpense ? (
-                  <p className="mt-1 truncate text-sm font-bold text-slate-900 dark:text-slate-100">
+                  <p className="mt-1 truncate text-sm font-bold text-slate-900 dark:text-[#F4F9F6]">
                     {largestExpense.title}{" "}
-                    <span className="font-medium text-slate-500">
+                    <span className="font-medium text-slate-600 dark:text-[#9BB3A7]">
                       · {largestExpense.category}
                     </span>
                   </p>
                 ) : (
-                  <p className="mt-1 text-sm text-slate-500">No expenses yet</p>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-[#9BB3A7]">No expenses yet</p>
                 )}
               </div>
               {largestExpense && (
-                <span className="shrink-0 text-sm font-bold text-rose-600 dark:text-rose-300">
+                <span className="shrink-0 text-sm font-bold text-rose-600 dark:text-[#FB7185] tabular-nums">
                   {formatCurrency(largestExpense.amount)}
                 </span>
               )}
@@ -709,29 +705,29 @@ function ReportsPage({
       </section>
 
       <section className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-        <article className="min-w-0 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-[#111b16]">
+        <article className="min-w-0 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_4px_20px_-2px_rgba(16,24,40,0.04),0_2px_8px_-1px_rgba(16,24,40,0.02)] dark:border-[#1C3629] dark:bg-[#0E1D16] dark:shadow-[0_18px_50px_-34px_rgba(0,0,0,0.85)] sm:p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-300">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-700 dark:text-[#5EE89C]">
                 Activity
               </p>
-              <h2 className="mt-1 text-lg font-bold tracking-tight text-slate-950 dark:text-slate-100">
+              <h2 className="mt-1 text-lg font-bold tracking-tight text-slate-900 dark:text-[#F4F9F6]">
                 Recent transactions
               </h2>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-xs text-slate-600 dark:text-[#9BB3A7]">
                 Latest activity in {selectedRangeLabel.toLowerCase()}
               </p>
             </div>
             <Link
               href="/transaction"
-              className="inline-flex h-9 shrink-0 items-center gap-1 rounded-xl border border-slate-200 px-3 text-xs font-bold text-slate-700 transition hover:border-emerald-300 hover:text-emerald-800 dark:border-slate-700 dark:text-slate-300 dark:hover:border-emerald-800 dark:hover:text-emerald-300"
+              className="inline-flex h-9 shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-700 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 dark:border-[#244233] dark:bg-[#13261D] dark:text-[#E6F2EC] dark:hover:border-[#5EE89C]/40 dark:hover:bg-[#183024] dark:hover:text-[#5EE89C]"
             >
               View all <ArrowRight className="size-3.5" aria-hidden="true" />
             </Link>
           </div>
 
           {recentTransactions.length > 0 ? (
-            <div className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="mt-4 divide-y divide-slate-100 dark:divide-[#1C3629]">
               {recentTransactions.map((transaction) => {
                 const isIncome = transaction.type === "INCOME";
                 return (
@@ -742,8 +738,8 @@ function ReportsPage({
                     <span
                       className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${
                         isIncome
-                          ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300"
-                          : "bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
+                          ? "border border-emerald-200 bg-emerald-50 text-emerald-600 dark:border-[#5EE89C]/20 dark:bg-[#5EE89C]/10 dark:text-[#5EE89C]"
+                          : "border border-rose-200 bg-rose-50 text-rose-600 dark:border-[#FB7185]/20 dark:bg-[#FB7185]/10 dark:text-[#FB7185]"
                       }`}
                     >
                       {isIncome ? (
@@ -753,10 +749,10 @@ function ReportsPage({
                       )}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-bold text-slate-900 dark:text-slate-100">
+                      <p className="truncate text-sm font-bold text-slate-900 dark:text-[#F4F9F6]">
                         {transaction.title}
                       </p>
-                      <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
+                      <p className="mt-0.5 truncate text-xs text-slate-600 dark:text-[#9BB3A7]">
                         {transaction.category} ·{" "}
                         {new Date(transaction.date).toLocaleDateString("en-IN", {
                           day: "numeric",
@@ -767,9 +763,7 @@ function ReportsPage({
                     </div>
                     <span
                       className={`shrink-0 text-sm font-bold tabular-nums ${
-                        isIncome
-                          ? "text-emerald-700 dark:text-emerald-300"
-                          : "text-slate-900 dark:text-slate-100"
+                        isIncome ? "text-emerald-700 dark:text-[#5EE89C]" : "text-rose-600 dark:text-[#FB7185]"
                       }`}
                     >
                       {isIncome ? "+" : "−"}
@@ -780,57 +774,57 @@ function ReportsPage({
               })}
             </div>
           ) : (
-            <div className="mt-5 rounded-2xl bg-slate-50 px-4 py-8 text-center dark:bg-slate-900/50">
-              <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+            <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-8 text-center dark:border-[#1C3629] dark:bg-[#13261D]">
+              <p className="text-sm font-semibold text-slate-900 dark:text-[#F4F9F6]">
                 Nothing to show yet
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-xs text-slate-600 dark:text-[#9BB3A7]">
                 Transactions from this period will show up here.
               </p>
             </div>
           )}
         </article>
 
-        <article className="min-w-0 rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/80 via-white to-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:from-[#102a20] dark:via-[#111b16] dark:to-[#111b16]">
+        <article className="min-w-0 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_4px_20px_-2px_rgba(16,24,40,0.04),0_2px_8px_-1px_rgba(16,24,40,0.02)] dark:border-[#1C3629] dark:bg-[#0E1D16] dark:shadow-[0_18px_50px_-34px_rgba(0,0,0,0.85)] sm:p-5">
           <div className="flex items-start gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-800 shadow-sm ring-1 ring-emerald-100 dark:bg-[#0b1c14] dark:text-emerald-300 dark:ring-emerald-900">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-600 dark:border-[#244233] dark:bg-[#13261D] dark:text-[#5EE89C]">
               <Sparkles className="size-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-300">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-700 dark:text-[#5EE89C]">
                 At a glance
               </p>
-              <h2 className="mt-1 text-lg font-bold tracking-tight text-slate-950 dark:text-slate-100">
+              <h2 className="mt-1 text-lg font-bold tracking-tight text-slate-900 dark:text-[#F4F9F6]">
                 A clearer money picture
               </h2>
             </div>
           </div>
 
-          <div className="mt-5 rounded-2xl border border-white/80 bg-white/80 p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+          <div className="mt-5 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 shadow-sm dark:border-[#1C3629] dark:bg-[#13261D]">
             <div className="flex items-start gap-3">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-teal-200 bg-white text-teal-600 dark:border-[#244233] dark:bg-[#0E1D16] dark:text-[#2DD4BF]">
                 <PiggyBank className="size-4" aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                  <p className="text-sm font-bold text-slate-900 dark:text-[#F4F9F6]">
                     Savings goals
                   </p>
                   {goals.length > 0 && (
-                    <span className="text-xs font-bold text-violet-700 dark:text-violet-300">
+                    <span className="text-xs font-bold text-emerald-700 dark:text-[#5EE89C] tabular-nums">
                       {Math.round(goalProgress)}%
                     </span>
                   )}
                 </div>
                 {goals.length > 0 ? (
                   <>
-                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    <p className="mt-1 text-xs text-slate-600 dark:text-[#9BB3A7]">
                       {formatCurrency(totalGoalSaved)} saved of{" "}
                       {formatCurrency(totalGoalTarget)} across {goals.length}{" "}
                       {goals.length === 1 ? "goal" : "goals"}
                     </p>
                     <div
-                      className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"
+                      className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200/70 dark:bg-[#162C21]"
                       role="progressbar"
                       aria-label="Overall savings goal progress"
                       aria-valuenow={Math.round(goalProgress)}
@@ -838,19 +832,19 @@ function ReportsPage({
                       aria-valuemax={100}
                     >
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-lime-400 transition-[width]"
+                        className="h-full rounded-full bg-gradient-to-r from-emerald-600 via-emerald-500 to-cyan-500 transition-[width] dark:from-[#059669] dark:via-[#5EE89C] dark:to-[#2DD4BF]"
                         style={{ width: `${goalProgress}%` }}
                       />
                     </div>
                   </>
                 ) : (
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 text-xs text-slate-600 dark:text-[#9BB3A7]">
                     Add a savings goal to track progress alongside your reports.
                   </p>
                 )}
                 <Link
                   href="/goals"
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-violet-700 hover:text-violet-900 dark:text-violet-300 dark:hover:text-violet-200"
+                  className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-800 dark:text-[#5EE89C] dark:hover:text-[#4AD688]"
                 >
                   {goals.length > 0 ? "View goals" : "Create a goal"}
                   <ArrowRight className="size-3.5" aria-hidden="true" />
@@ -859,11 +853,11 @@ function ReportsPage({
             </div>
           </div>
 
-          <div className="mt-4 flex items-center gap-3 rounded-2xl bg-white/65 px-4 py-3 dark:bg-slate-900/50">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
+          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/80 px-4 py-3 dark:border-[#1C3629] dark:bg-[#13261D]">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-white text-emerald-600 dark:border-[#244233] dark:bg-[#0E1D16] dark:text-[#5EE89C]">
               <ChartNoAxesCombined className="size-4" aria-hidden="true" />
             </span>
-            <p className="min-w-0 text-xs leading-5 text-slate-600 dark:text-slate-300">
+            <p className="min-w-0 text-xs leading-5 text-slate-600 dark:text-[#9BB3A7]">
               {periodTransactions.length === 0
                 ? "Record a transaction to start building your financial history."
                 : netSavings >= 0

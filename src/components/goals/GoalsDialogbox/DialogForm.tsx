@@ -58,7 +58,7 @@ const AddGoalForm = () => {
             {...form.register("title")}
           />
           {form.formState.errors.title && (
-            <p className="text-sm text-red-500">
+            <p className="text-sm text-rose-600 dark:text-[#FB7185]">
               {form.formState.errors.title.message}
             </p>
           )}
@@ -71,7 +71,7 @@ const AddGoalForm = () => {
             {...form.register("targetAmount")}
           />
           {form.formState.errors.targetAmount && (
-            <p className="text-sm text-red-500">
+            <p className="text-sm text-rose-600 dark:text-[#FB7185]">
               {form.formState.errors.targetAmount.message}
             </p>
           )}
@@ -107,7 +107,7 @@ const AddGoalForm = () => {
           />
 
           {form.formState.errors.category && (
-            <p className="text-sm text-red-500">
+            <p className="text-sm text-rose-600 dark:text-[#FB7185]">
               {form.formState.errors.category.message}
             </p>
           )}
@@ -117,6 +117,7 @@ const AddGoalForm = () => {
           <Input
             id="deadline"
             type="date"
+            className="[color-scheme:light] dark:[color-scheme:dark]"
             min={new Date().toISOString().split("T")[0]}
             {...form.register("deadline", {
               valueAsDate: true,
@@ -132,7 +133,7 @@ const AddGoalForm = () => {
             {...form.register("description")}
           ></Textarea>
           {form.formState.errors.description && (
-            <p className="text-sm text-red-500">
+            <p className="text-sm text-rose-600 dark:text-[#FB7185]">
               {form.formState.errors.description.message}
             </p>
           )}

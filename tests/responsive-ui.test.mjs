@@ -59,8 +59,10 @@ test("HeaderClient: Mobile menu drawer, touch targets, and notification constrai
 
   // Close button touch target
   assert.ok(
-    headerSource.includes('className="size-10 rounded-xl text-slate-500'),
-    "Drawer close button should have a comfortable touch target (size-10)",
+    headerSource.includes("size-10 rounded-xl") &&
+      headerSource.includes("text-slate-500") &&
+      headerSource.includes("dark:text-[#9BB3A7]"),
+    "Drawer close button should have a comfortable touch target (size-10) in both Light and Dark mode",
   );
 });
 
@@ -86,7 +88,9 @@ test("QuickAddCard: Responsive layout, action buttons, and suggestion chips", ()
 
   // Mobile padding
   assert.ok(
-    cardSource.includes("p-3.5 shadow-sm") && cardSource.includes("sm:p-6"),
+    cardSource.includes("p-3.5") &&
+      cardSource.includes("dark:shadow-sm") &&
+      cardSource.includes("sm:p-6"),
     "QuickAddCard must reduce padding on mobile (p-3.5) while keeping desktop padding (sm:p-6)",
   );
 
@@ -128,6 +132,13 @@ test("QuickAddReview: Single column on narrow screens, touch targets, and stacke
     "QuickAddReview must use responsive container padding (p-3.5 sm:p-5)",
   );
 
+  // Header & draft pill stay single-line and never squish vertically
+  assert.ok(
+    reviewSource.includes("whitespace-nowrap text-xs font-bold tracking-tight") &&
+      reviewSource.includes("inline-flex shrink-0 items-center whitespace-nowrap rounded-full"),
+    "QuickAddReview title and draft count badge must prevent vertical line wrapping",
+  );
+
   // Grid responsiveness: 1 column on mobile, 2 columns on sm
   const gridMatches = reviewSource.match(/grid grid-cols-1 gap-3 sm:grid-cols-2/g);
   assert.equal(
@@ -158,8 +169,10 @@ test("QuickAddReview: Single column on narrow screens, touch targets, and stacke
 
   // Stacked actions bar on mobile
   assert.ok(
-    reviewSource.includes("flex flex-col-reverse gap-2.5 pt-3 border-t") &&
-    reviewSource.includes("sm:flex-row sm:items-center sm:justify-between"),
+    reviewSource.includes("flex flex-col-reverse gap-2.5") &&
+      reviewSource.includes("border-t") &&
+      reviewSource.includes("pt-3") &&
+      reviewSource.includes("sm:flex-row sm:items-center sm:justify-between"),
     "Actions bar must stack on mobile (flex-col-reverse) with Save Transaction on top, flipping to sm:flex-row on desktop",
   );
 
@@ -196,8 +209,11 @@ test("RecentTransaction: Touch targets and row truncation", () => {
     "RecentTransaction must use responsive card padding (p-3.5 sm:p-5)",
   );
   assert.ok(
-    recentSource.includes("size-9 rounded-xl text-slate-500 hover:text-slate-900"),
-    "Recent transaction row menu button must have comfortable touch target (size-9)",
+    recentSource.includes("size-9 rounded-xl") &&
+      recentSource.includes("hover:bg-slate-100") &&
+      recentSource.includes("dark:text-[#9BB3A7]") &&
+      recentSource.includes("dark:hover:bg-[#13261D]"),
+    "Recent transaction row menu button must have comfortable touch target (size-9) in both themes",
   );
   assert.ok(
     recentSource.includes("aria-label={`Options for ${data.title}`}"),
@@ -248,12 +264,220 @@ test("Select & Dialog: Dropdown anti-overlap, stacking hierarchy, and scroll con
     "SelectContent popup must have bounded height and vertical scroll for long category lists",
   );
   assert.ok(
-    selectSource.includes("bg-white") && selectSource.includes("dark:bg-slate-900"),
-    "SelectContent popup must have opaque background to prevent underlying labels and inputs from bleeding through",
+    selectSource.includes("bg-white") &&
+      selectSource.includes("dark:bg-[#0E1D16]") &&
+      selectSource.includes("border-slate-200") &&
+      selectSource.includes("dark:border-[#1C3629]"),
+    "SelectContent popup must have opaque backgrounds in both Light and Dark mode to prevent underlying labels and inputs from bleeding through",
   );
   assert.ok(
     dialogSource.includes("overscroll-contain"),
     "DialogContent must use overscroll-contain to prevent background document scrolling",
+  );
+});
+
+test("Sidebar & Mobile Drawer: Unified emerald-sage theme tokens without cold slate drift", () => {
+  const sidebarSource = readSource("src/components/layout/Sidebar/Sidebar.tsx");
+  const shellSource = readSource("src/components/layout/Sidebar/SidebarShell.tsx");
+  const navSource = readSource("src/components/layout/Sidebar/SidebarNavigation.tsx");
+  const clientSource = readSource("src/components/layout/Sidebar/SidebarClient.tsx");
+  const headerSource = readSource("src/components/layout/Header/HeaderClient.tsx");
+
+  assert.ok(
+    sidebarSource.includes("SidebarShell") && !sidebarSource.includes("dark:bg-slate-950"),
+    "Desktop Sidebar must delegate shell to SidebarShell without cold slate-950 drift",
+  );
+  assert.ok(
+    shellSource.includes("dashboard-sidebar") && !shellSource.includes("dark:bg-slate-950"),
+    "Desktop SidebarShell must use unified dashboard-sidebar theme tokens rather than cold slate-950",
+  );
+  assert.ok(
+    headerSource.includes("dashboard-sidebar-drawer") && !headerSource.includes("dark:bg-slate-950"),
+    "Mobile drawer must use unified dashboard-sidebar-drawer theme tokens rather than cold slate-950",
+  );
+  assert.ok(
+    navSource.includes("dashboard-sidebar-link") && !navSource.includes("hover:text-emerald-900"),
+    "Sidebar navigation links must use unified theme classes without triggering dark-mode attribute selector collisions",
+  );
+  assert.ok(
+    clientSource.includes("dashboard-sidebar-card"),
+    "Sidebar user card must use unified dashboard-sidebar-card surface tokens",
+  );
+});
+
+test("Sidebar Collapser & Opener: Desktop-only toggle preserves mobile drawer and prevents horizontal overflow", () => {
+  const layoutSource = readSource("src/app/(dashboard)/layout.tsx");
+  const shellSource = readSource("src/components/layout/Sidebar/SidebarShell.tsx");
+  const headerSource = readSource("src/components/layout/Header/HeaderClient.tsx");
+
+  assert.ok(
+    layoutSource.includes("<SidebarProvider>") && layoutSource.includes("</SidebarProvider>"),
+    "DashboardLayout must wrap shell with SidebarProvider",
+  );
+  assert.ok(
+    shellSource.includes('aria-label="Collapse sidebar"') &&
+      shellSource.includes("SidebarToggleIcon") &&
+      shellSource.includes("dashboard-sidebar-toggle") &&
+      shellSource.includes("inert={isCollapsed || undefined}") &&
+      shellSource.includes("w-64") &&
+      shellSource.includes("2xl:w-72"),
+    "SidebarShell must expose animated accessible top collapser button, inert collapsed body, and fixed inner track width",
+  );
+  assert.ok(
+    shellSource.includes("hidden") && shellSource.includes("md:flex"),
+    "Desktop SidebarShell must stay hidden below md breakpoint",
+  );
+  assert.ok(
+    headerSource.includes('aria-label="Open sidebar"') &&
+      headerSource.includes("SidebarToggleIcon") &&
+      headerSource.includes("dashboard-sidebar-opener-enter") &&
+      headerSource.includes("hidden") &&
+      headerSource.includes("md:inline-flex") &&
+      headerSource.includes("md:hidden"),
+    "HeaderClient must show animated desktop sidebar opener only on md+ when collapsed while preserving mobile drawer trigger below md",
+  );
+});
+
+test("Deep Forest Obsidian & Mint Bento Architecture: Obsidian canvas grid, elevated cards, tabular number ticker, and 12-col grid", () => {
+  const layoutSource = readSource("src/app/(dashboard)/layout.tsx");
+  const ambientSource = readSource("src/components/dashboard/AmbientBackground.tsx");
+  const spotlightSource = readSource("src/components/dashboard/SpotlightCard.tsx");
+  const tickerSource = readSource("src/components/dashboard/NumberTicker.tsx");
+  const bentoSource = readSource("src/components/dashboard/DashboardBentoGrid.tsx");
+  const headerSource = readSource("src/components/layout/Header/HeaderClient.tsx");
+  const expensesSource = readSource("src/components/dashboard/ExpensesByCategory/ExpensesByCategory.tsx");
+
+  assert.ok(
+    layoutSource.includes("<AmbientBackground>") &&
+      ambientSource.includes("forest-canvas-backdrop") &&
+      ambientSource.includes("forest-grid-texture") &&
+      ambientSource.includes('repeatType: "mirror"'),
+    "Dashboard layout must render AmbientBackground with forest-grid-texture and gentle aurora motion",
+  );
+  assert.ok(
+    spotlightSource.includes("--mouse-x") &&
+      spotlightSource.includes("--mouse-y") &&
+      spotlightSource.includes("spotlight-overlay") &&
+      spotlightSource.includes("bg-[#0E1D16]") &&
+      spotlightSource.includes("hover:border-[#5EE89C]/35"),
+    "SpotlightCard must support radial hover spotlight and Deep Forest Obsidian surface tokens",
+  );
+  assert.ok(
+    tickerSource.includes("font-mono tabular-nums") &&
+      tickerSource.includes('currency: "INR"'),
+    "NumberTicker must format INR figures using JetBrains Mono tabular numerals",
+  );
+  assert.ok(
+    bentoSource.includes("staggerChildren: 0.05") &&
+      bentoSource.includes("viewport={{ once: true, amount: 0.2 }}") &&
+      bentoSource.includes("grid min-w-0 grid-cols-12 items-start gap-5") &&
+      bentoSource.includes("lg:col-span-5") &&
+      bentoSource.includes("lg:col-span-7"),
+    "DashboardBentoGrid must enforce 12-column responsive Bento spans, fixed Welcome alignment (items-start), above-the-fold stagger (0.05), and whileInView reveals",
+  );
+  assert.ok(
+    headerSource.includes("bg-white/80") &&
+      headerSource.includes("dark:bg-[#08140E]/85") &&
+      headerSource.includes("bg-emerald-600") &&
+      headerSource.includes("dark:bg-[#5EE89C]") &&
+      expensesSource.includes("stroke-slate-100") &&
+      expensesSource.includes("dark:stroke-[#1A3327]") &&
+      expensesSource.includes("#5EE89C"),
+    "Header and ExpensesByCategory must adhere to both Light Glassmorphic Mint and Dark Deep Forest Obsidian & Mint tokens",
+  );
+});
+
+test("Fintech Iconography: Unified brand mark, category micro-containers, and stroke consistency", () => {
+  const brandSource = readSource("src/components/icons/BrandMark.tsx");
+  const navbarSource = readSource("src/components/landing/Navbar/Navbar.tsx");
+  const footerSource = readSource("src/components/landing/Footer/Footer.tsx");
+  const authLayoutSource = readSource("src/components/auth/auth-layout.tsx");
+  const pricingPageSource = readSource("src/app/pricing/page.tsx");
+  const categoryIconSource = readSource("src/lib/constants/category-icons.ts");
+  const shellSource = readSource("src/components/layout/Sidebar/SidebarShell.tsx");
+  const navSource = readSource("src/components/layout/Sidebar/SidebarNavigation.tsx");
+  const clientSource = readSource("src/components/layout/Sidebar/SidebarClient.tsx");
+  const headerSource = readSource("src/components/layout/Header/HeaderClient.tsx");
+  const summarySource = readSource("src/components/dashboard/TransactionSummaryCard/SummaryCards.tsx");
+  const welcomeSource = readSource("src/components/dashboard/welcomeCard/WelcomeCard.tsx");
+  const quickAddSource = readSource("src/components/dashboard/QuickAdd/QuickAddCard.tsx");
+  const tipSource = readSource("src/components/dashboard/TipSection/TipSection.tsx");
+
+  assert.ok(
+    brandSource.includes('/logo-icon.png') &&
+      brandSource.includes("border-[#264D39]") &&
+      brandSource.includes("bg-[#070A0F]") &&
+      shellSource.includes("BrandMark") &&
+      headerSource.includes("BrandMark") &&
+      navbarSource.includes("BrandMark") &&
+      footerSource.includes("BrandMark") &&
+      authLayoutSource.includes("BrandMark") &&
+      pricingPageSource.includes("BrandMark"),
+    "Brand logo must use custom BrandMark emblem across Landing, Auth, Pricing, Sidebar, and Header",
+  );
+  assert.ok(
+    navSource.includes("LayoutDashboard") &&
+      headerSource.includes("LayoutDashboard") &&
+      !navSource.includes("House"),
+    "Dashboard navigation and header must use LayoutDashboard instead of House",
+  );
+  assert.ok(
+    !clientSource.includes("🏅") && !clientSource.includes("⚡") && !clientSource.includes("🌱"),
+    "Sidebar user tier badge must use crisp vector icons rather than raw emojis",
+  );
+  assert.ok(
+    categoryIconSource.includes("UtensilsCrossed") &&
+      categoryIconSource.includes("UserCheck") &&
+      categoryIconSource.includes("CarFront") &&
+      categoryIconSource.includes("ShoppingBag") &&
+      categoryIconSource.includes("Tag"),
+    "Shared category icon registry must map key categories to premium fintech Lucide icons",
+  );
+  assert.ok(
+    summarySource.includes("Wallet") &&
+      summarySource.includes("TrendingUp") &&
+      summarySource.includes("TrendingDown") &&
+      summarySource.includes("PiggyBank"),
+    "KPI cards must use Wallet, TrendingUp, TrendingDown, and PiggyBank",
+  );
+  assert.ok(
+    welcomeSource.includes("CheckCircle2") &&
+      welcomeSource.includes("Target") &&
+      quickAddSource.includes("animate-pulse") &&
+      tipSource.includes("Lightbulb") &&
+      tipSource.includes("fill-[#FBBF24]/15") &&
+      headerSource.includes("stroke-[2.5]"),
+    "Welcome checklist, AI Quick Add, TipSection, and Add Transaction button must maintain strict fintech icon styling",
+  );
+});
+
+test("Dual Light & Dark Mode: Theme switchers toggle light/dark classes cleanly with distinct Mint/Slate light tokens and untouched Deep Forest Obsidian dark tokens", () => {
+  const settingsProviderSource = readSource("src/components/settings/SettingsProvider.tsx");
+  const landingThemeSource = readSource("src/components/landing/LandingThemeProvider.tsx");
+  const globalsCssSource = readSource("src/app/globals.css");
+
+  assert.ok(
+    settingsProviderSource.includes("function applyAppearance") &&
+      settingsProviderSource.includes('classList.toggle("dark", isDark)') &&
+      settingsProviderSource.includes('classList.toggle("light", !isDark)'),
+    "SettingsProvider applyAppearance must toggle both .dark and .light classes on documentElement",
+  );
+
+  assert.ok(
+    landingThemeSource.includes("function readTheme") &&
+      landingThemeSource.includes('classList.toggle("dark", isDark)') &&
+      landingThemeSource.includes('classList.toggle("light", !isDark)') &&
+      landingThemeSource.includes("data-theme={theme}"),
+    "LandingThemeProvider must honor both light and dark themes and sync root classes",
+  );
+
+  assert.ok(
+    globalsCssSource.includes("radial-gradient(#CBD5E1 1px, transparent 1px)") &&
+      globalsCssSource.includes("html.dark [data-dashboard-shell]") &&
+      globalsCssSource.includes("html.dark .forest-canvas-backdrop") &&
+      globalsCssSource.includes("--background: #F8FAFC") &&
+      globalsCssSource.includes("--background: #08140E"),
+    "globals.css must apply Glassmorphic Mint & Ivory Slate tokens in light mode while keeping Deep Forest Obsidian scoped to html.dark",
   );
 });
 

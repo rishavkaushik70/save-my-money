@@ -1,7 +1,8 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Bot, Menu, Moon, Sun, X } from "lucide-react";
+import { BrandMark } from "@/components/icons/BrandMark";
+import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useLandingTheme } from "../LandingThemeProvider";
@@ -64,11 +65,9 @@ const Navbar = () => {
           className="landing-brand flex shrink-0 items-center gap-2.5"
           onClick={() => setMobileNavOpen(false)}
         >
-          <span className="landing-logo-mark flex size-10 items-center justify-center rounded-[14px]">
-            <Bot className="size-6" strokeWidth={2.25} />
-          </span>
-          <span className="text-[17px] font-bold tracking-[-0.04em] sm:text-lg">
-            SaveMy<span className="landing-accent-text">Money</span>
+          <BrandMark />
+          <span className="text-[17px] font-bold tracking-[-0.04em] text-slate-900 dark:text-[#F4F9F6] sm:text-lg">
+            SaveMy<span className="text-emerald-600 dark:text-[#5EE89C]">Money</span>
           </span>
         </Link>
 

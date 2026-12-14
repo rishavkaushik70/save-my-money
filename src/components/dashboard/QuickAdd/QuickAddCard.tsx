@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { Sparkles, X, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -8,7 +9,6 @@ import { createGeminiFallbackDraft } from "@/lib/gemini-quick-add";
 import { formatDateForInput } from "@/components/transactions/AddTransactionDialog/add-transaction-form";
 import { TransactionDialog } from "@/components/transactions/AddTransactionDialog/add-transaction-dialog";
 import type { TransactionFormData } from "@/components/transactions/AddTransactionDialog/add-transaction-form";
-import { Button } from "@/components/ui/button";
 import { MicButton } from "./MicButton";
 import { QuickAddReview, QuickAddReviewDraft } from "./QuickAddReview";
 import { useSpeechRecognition } from "./useSpeechRecognition";
@@ -285,30 +285,33 @@ export function QuickAddCard() {
     <>
       <section
         aria-label="Quick Add Transaction"
-        className="relative isolate min-w-0 overflow-hidden rounded-[26px] border border-emerald-100/90 bg-gradient-to-br from-white via-white to-emerald-50/40 p-3.5 shadow-sm transition hover:shadow-md dark:border-emerald-950/60 dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/20 sm:p-6 lg:p-7"
+        className="ai-border-beam relative isolate min-w-0 overflow-hidden rounded-[26px] border border-slate-200/70 bg-white/90 p-3.5 shadow-[0_4px_20px_-2px_rgba(16,24,40,0.04),0_2px_8px_-1px_rgba(16,24,40,0.02)] backdrop-blur-md transition-all duration-200 hover:border-emerald-500/35 dark:border-[#5EE89C]/25 dark:bg-[#0E1D16] dark:shadow-sm dark:hover:border-[#5EE89C]/40 sm:p-6"
       >
-        {/* Soft background glow */}
+        {/* Subtle mint / emerald ambient glow inside hero card */}
         <div
-          className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-emerald-100/40 blur-3xl dark:bg-emerald-900/15"
+          className="pointer-events-none absolute -right-12 -top-20 size-56 rounded-full bg-gradient-to-br from-emerald-400/15 via-cyan-400/10 to-transparent blur-3xl dark:from-[#5EE89C]/12 dark:via-[#2DD4BF]/8"
           aria-hidden="true"
         />
 
         {/* Header / Eyebrow */}
-        <div className="relative flex flex-wrap items-center justify-between gap-2">
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-300">
-              <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
-              AI Quick Add
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-700 dark:border-[#264D39] dark:bg-[#12291E] dark:text-[#5EE89C]">
+              <span className="relative flex size-2" aria-hidden="true">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75 dark:bg-[#5EE89C]" />
+                <span className="relative inline-flex size-2 rounded-full bg-emerald-500 dark:bg-[#5EE89C]" />
+              </span>
+              SMART PARSER AI • ENGLISH / HINGLISH
             </span>
           </div>
 
           <div className="flex items-center gap-2">
             {/* Configurable Speech Language Selector */}
-            <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+            <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-[#9BB3A7]">
               <label htmlFor="quick-add-speech-lang" className="sr-only">
                 Speech recognition language
               </label>
-              <span className="text-[11px] font-medium hidden sm:inline text-slate-500 dark:text-slate-400">
+              <span className="hidden text-[11px] font-medium text-slate-500 dark:text-[#5F7A6C] sm:inline">
                 Voice:
               </span>
               <select
@@ -317,37 +320,35 @@ export function QuickAddCard() {
                 onChange={(e) => setSpeechLanguage(e.target.value)}
                 disabled={isListening}
                 aria-label="Speech recognition language"
-                className="rounded-lg border border-slate-200/90 bg-white/80 py-0.5 px-2 text-[11px] font-semibold text-slate-700 shadow-2xs transition hover:border-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:opacity-60 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 cursor-pointer"
+                className="cursor-pointer rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-800 transition hover:border-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 disabled:opacity-60 dark:border-[#244233] dark:bg-[#13261D] dark:text-[#F4F9F6] dark:hover:border-[#5EE89C]/40 dark:focus-visible:ring-[#5EE89C]"
               >
                 {SPEECH_LANGUAGES.map((lang) => (
-                  <option key={lang.code} value={lang.code}>
+                  <option key={lang.code} value={lang.code} className="bg-white text-slate-900 dark:bg-[#0E1D16] dark:text-[#F4F9F6]">
                     {lang.name}
                   </option>
                 ))}
               </select>
             </div>
-
-            <span className="hidden md:inline text-[11px] font-medium text-slate-400 dark:text-slate-500">
-              •
-            </span>
-            <span className="hidden md:inline text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              Powered by smart parser AI
-            </span>
           </div>
         </div>
 
         {/* Headline & Helper text */}
-        <div className="relative mt-3">
-          <h2 className="text-base font-bold tracking-tight text-slate-950 dark:text-white sm:text-xl">
-            What did you spend or earn?
-          </h2>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 sm:text-sm">
-            Describe your transaction in your own words or click the microphone to speak. English and Hinglish supported.
-          </p>
+        <div className="relative z-10 mt-3.5 flex items-start gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-100 bg-emerald-50 text-emerald-600 dark:border-[#244233] dark:bg-[#13261D] dark:text-[#5EE89C]">
+            <Sparkles className="w-5 h-5 text-emerald-600 animate-pulse dark:text-[#5EE89C]" strokeWidth={1.75} aria-hidden="true" />
+          </div>
+          <div className="min-w-0">
+            <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-[#F4F9F6] sm:text-xl">
+              What did you spend or earn?
+            </h2>
+            <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-[#9BB3A7] sm:text-sm">
+              Describe transactions naturally or tap the mic — we extract amounts, categories, and dates instantly.
+            </p>
+          </div>
         </div>
 
         {/* Input & Action Bar */}
-        <div className="relative mt-4">
+        <div className="relative z-10 mt-4">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -369,7 +370,7 @@ export function QuickAddCard() {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder="Try: Paid ₹500 for petrol today..."
-                  className="h-11 sm:h-12 w-full min-w-0 rounded-2xl border border-slate-200/90 bg-white/95 px-3.5 sm:px-4 pr-10 text-sm font-medium text-slate-900 shadow-xs transition placeholder:text-slate-400 focus-visible:border-emerald-500 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-emerald-500/20 dark:border-slate-800 dark:bg-slate-900/90 dark:text-white dark:placeholder:text-slate-500 sm:text-base"
+                  className="h-11 sm:h-12 w-full min-w-0 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 pr-10 text-sm font-medium text-slate-900 transition placeholder:text-slate-400 focus:border-emerald-500 focus-visible:border-emerald-500 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-emerald-500/20 dark:border-[#1F3B2D] dark:bg-[#08140E] dark:text-[#F4F9F6] dark:placeholder:text-[#5F7A6C] dark:focus:border-[#5EE89C] dark:focus-visible:border-[#5EE89C] dark:focus-visible:ring-[#5EE89C]/20 sm:px-4 sm:text-base"
                 />
 
                 {input && (
@@ -380,9 +381,9 @@ export function QuickAddCard() {
                       setDrafts([]);
                     }}
                     aria-label="Clear input"
-                    className="absolute right-3 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                    className="absolute right-3 p-1 text-slate-400 transition-colors hover:text-slate-700 dark:text-[#5F7A6C] dark:hover:text-[#F4F9F6]"
                   >
-                    <X className="size-4" />
+                    <X className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                   </button>
                 )}
               </div>
@@ -397,23 +398,25 @@ export function QuickAddCard() {
                 onClick={() => toggleListening(input)}
               />
 
-              <Button
+              <motion.button
                 type="submit"
                 disabled={isParsing}
-                className="h-11 sm:h-12 flex-1 sm:flex-initial gap-2 rounded-2xl bg-emerald-700 px-4 sm:px-5 font-semibold text-white shadow-sm hover:bg-emerald-800 active:scale-[0.98] disabled:opacity-70 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                whileHover={isParsing ? undefined : { scale: 1.02 }}
+                whileTap={isParsing ? undefined : { scale: 0.97 }}
+                className="inline-flex h-11 sm:h-12 flex-1 sm:flex-initial cursor-pointer items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-wait disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-[#5EE89C] dark:text-[#05140C] dark:shadow-[0_0_20px_rgba(94,232,156,0.2)] dark:hover:bg-[#4AD688] dark:focus-visible:ring-[#5EE89C] dark:focus-visible:ring-offset-[#0E1D16] sm:px-5"
               >
                 {isParsing ? (
                   <>
-                    <Loader2 className="size-4 shrink-0 animate-spin" />
+                    <Loader2 className="w-4 h-4 shrink-0 animate-spin" strokeWidth={1.75} aria-hidden="true" />
                     <span className="text-xs sm:text-sm">Parsing with Gemini...</span>
                   </>
                 ) : (
                   <>
-                    <Sparkles className="size-4 shrink-0" />
+                    <Sparkles className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                     <span className="text-xs sm:text-sm">Parse Transaction</span>
                   </>
                 )}
-              </Button>
+              </motion.button>
             </div>
           </form>
 
@@ -422,12 +425,12 @@ export function QuickAddCard() {
             <div
               role="status"
               aria-live="polite"
-              className="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-red-200/90 bg-red-50/80 px-3 py-1.5 text-xs font-medium text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300 animate-in fade-in slide-in-from-top-1"
+              className="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700 animate-in fade-in slide-in-from-top-1 dark:border-[#FB7185]/20 dark:bg-[#FB7185]/10 dark:text-[#FB7185]"
             >
               <div className="flex min-w-0 items-center gap-2">
                 <span className="relative flex size-2 shrink-0">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-red-400 opacity-75"></span>
-                  <span className="relative inline-flex size-2 rounded-full bg-red-500"></span>
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-rose-500 opacity-75 dark:bg-[#FB7185]"></span>
+                  <span className="relative inline-flex size-2 rounded-full bg-rose-600 dark:bg-[#FB7185]"></span>
                 </span>
                 <p className="truncate">
                   Listening in <span className="font-semibold">{currentLanguageObj.name}</span>... Speak now (e.g. &ldquo;Spent ₹250 on lunch&rdquo;)
@@ -436,7 +439,7 @@ export function QuickAddCard() {
               <button
                 type="button"
                 onClick={stopListening}
-                className="shrink-0 rounded-md bg-red-100 px-2.5 py-0.5 text-[11px] font-bold text-red-700 hover:bg-red-200 dark:bg-red-900/60 dark:text-red-300 dark:hover:bg-red-900"
+                className="shrink-0 rounded-md bg-rose-100 px-2.5 py-0.5 text-[11px] font-bold text-rose-700 hover:bg-rose-200 dark:bg-[#FB7185]/20 dark:text-[#FB7185] dark:hover:bg-[#FB7185]/30"
               >
                 Stop
               </button>
@@ -447,27 +450,29 @@ export function QuickAddCard() {
             <div
               role="status"
               aria-live="polite"
-              className="mt-2.5 flex items-center gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/80 px-3 py-1.5 text-xs font-medium text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300 animate-in fade-in"
+              className="mt-2.5 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 animate-in fade-in dark:border-[#5EE89C]/20 dark:bg-[#5EE89C]/10 dark:text-[#5EE89C]"
             >
-              <Loader2 className="size-3.5 animate-spin shrink-0 text-emerald-600" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0 text-emerald-600 dark:text-[#5EE89C]" strokeWidth={1.75} aria-hidden="true" />
               <span>Finalizing speech recognition...</span>
             </div>
           )}
 
           {/* Quick Suggestion Chips */}
-          <div className="mt-3 flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <span className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">
-              Suggestions:
+          <div className="mt-3.5 flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500 dark:text-[#5F7A6C]">
+              Try:
             </span>
             {QUICK_EXAMPLES.map((example) => (
-              <button
+              <motion.button
                 key={example}
                 type="button"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => handleSelectExample(example)}
-                className="min-h-[30px] sm:min-h-7 rounded-full border border-slate-200/80 bg-white/80 px-2.5 py-1 text-[11px] sm:text-xs font-medium text-slate-600 shadow-2xs transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-900 active:scale-95 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:border-emerald-800 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-200"
+                className="min-h-[30px] sm:min-h-7 cursor-pointer rounded-full border border-slate-200 bg-[#F1F5F9] px-2.5 py-1 text-[11px] font-medium text-slate-700 transition-colors hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 dark:border-[#1F3B2D] dark:bg-[#13261D] dark:text-[#9BB3A7] dark:hover:border-[#5EE89C]/35 dark:hover:bg-[#1A3327] dark:hover:text-[#F4F9F6] sm:text-xs"
               >
                 {example}
-              </button>
+              </motion.button>
             ))}
           </div>
         </div>
